@@ -10,12 +10,6 @@ export const C = {
   muted: "#6B7362",
   white: "#FFFDF2",
   line: "#E4DDB8",
-  // Glassmorphism over the blurred yellow background.
-  glass: "rgba(255,255,255,0.38)",
-  glassStrong: "rgba(255,253,242,0.62)",
-  glassLine: "rgba(255,255,255,0.75)",
-  glassSolid: "rgba(255,251,228,0.9)",
-  glassDark: "rgba(28,52,36,0.84)",
 };
 export const F = {
   display: "HankenGrotesk_800ExtraBold",

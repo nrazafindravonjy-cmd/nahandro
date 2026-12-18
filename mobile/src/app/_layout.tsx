@@ -14,7 +14,7 @@ export default function Layout() {
     <SafeAreaProvider>
       <StoreProvider>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "transparent" }, animation: "slide_from_right" }}>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.cream }, animation: "slide_from_right" }}>
           <Stack.Screen name="index" options={{ animation: "none" }} />
           <Stack.Screen name="pantry" options={{ animation: "none" }} />
           <Stack.Screen name="favorites" options={{ animation: "none" }} />
