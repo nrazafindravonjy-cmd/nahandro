@@ -47,7 +47,7 @@ export default function RecipeScreen() {
             const on = hasIng(have, ing.id);
             return (
               <View key={k} style={st.ing}>
-                <View style={[st.ingIcon, on && { backgroundColor: C.sage }]}><Text style={{ fontSize: 22 }}>{ingredientEmoji(ing.id)}</Text></View>
+                <View style={[st.ingIcon, on && { backgroundColor: C.glassStrong }]}><Text style={{ fontSize: 22 }}>{ingredientEmoji(ing.id)}</Text></View>
                 <View style={{ flex: 1 }}>
                   <Text style={st.ingName}>{INGREDIENT_MAP.get(ing.id)?.[lang] ?? ing.id}</Text>
                   {ing.note?.[lang] ? <Text style={st.ingNote}>{ing.note[lang]}</Text> : null}
@@ -89,9 +89,9 @@ export default function RecipeScreen() {
 }
 
 const st = StyleSheet.create({
-  hero: { backgroundColor: C.butter, paddingBottom: 28, borderBottomLeftRadius: 40, borderBottomRightRadius: 40 },
+  hero: { backgroundColor: C.glass, paddingBottom: 28, borderBottomLeftRadius: 40, borderBottomRightRadius: 40 },
   topRow: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 20 },
-  round: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: "center", justifyContent: "center" },
+  round: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.glassStrong, alignItems: "center", justifyContent: "center" },
   roundText: { fontSize: 20, color: C.forest },
   body: { paddingHorizontal: 20, gap: 8 },
   course: { fontFamily: F.medium, color: C.leaf, fontSize: 13, marginTop: 22 },
@@ -100,8 +100,8 @@ const st = StyleSheet.create({
   section: { fontFamily: F.display, fontSize: 22, color: C.ink, marginTop: 22, marginBottom: 6 },
   ingHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
   owned: { fontFamily: F.semibold, fontSize: 13, color: C.leaf },
-  ing: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.line },
-  ingIcon: { width: 44, height: 44, borderRadius: R.md, backgroundColor: C.white, alignItems: "center", justifyContent: "center" },
+  ing: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.glassLine },
+  ingIcon: { width: 44, height: 44, borderRadius: R.md, backgroundColor: C.glass, alignItems: "center", justifyContent: "center" },
   ingName: { fontFamily: F.semibold, fontSize: 15, color: C.ink },
   ingNote: { fontFamily: F.regular, fontSize: 12, color: C.muted },
   ingQty: { fontFamily: F.medium, fontSize: 14, color: C.forest, maxWidth: 120, textAlign: "right" },
@@ -109,9 +109,9 @@ const st = StyleSheet.create({
   stepNum: { width: 30, height: 30, borderRadius: 15, backgroundColor: C.forest, alignItems: "center", justifyContent: "center" },
   stepNumText: { fontFamily: F.bold, color: C.white, fontSize: 13 },
   stepText: { flex: 1, fontFamily: F.regular, fontSize: 15, color: C.ink, lineHeight: 22 },
-  tip: { backgroundColor: C.butter, borderRadius: R.md, padding: 14, marginTop: 6 },
+  tip: { backgroundColor: C.glassStrong, borderRadius: R.md, padding: 14, marginTop: 6 },
   tipText: { fontFamily: F.regular, fontSize: 14, color: C.ink, lineHeight: 20 },
-  ctaWrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, backgroundColor: C.cream },
+  ctaWrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, backgroundColor: C.glassSolid },
   cta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: C.forest, borderRadius: R.pill, paddingLeft: 24, padding: 6 },
   ctaText: { fontFamily: F.bold, color: C.white, fontSize: 16 },
   ctaArrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.sun, alignItems: "center", justifyContent: "center" },

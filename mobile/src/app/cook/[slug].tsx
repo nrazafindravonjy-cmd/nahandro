@@ -1,3 +1,4 @@
+import { Screen } from "../../components/ui";
 import { router, useLocalSearchParams } from "expo-router";
 import { useKeepAwake } from "expo-keep-awake";
 import { useEffect, useState } from "react";
@@ -22,6 +23,7 @@ export default function CookScreen() {
   const close = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
   return (
+    <Screen>
     <View style={[st.root, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]}>
       <View style={st.top}>
         <Text style={st.title} numberOfLines={1}>{recipe.title[lang]}</Text>
@@ -46,6 +48,7 @@ export default function CookScreen() {
         </Pressable>
       </View>
     </View>
+    </Screen>
   );
 }
 
@@ -74,13 +77,13 @@ function Timer({ minutes, lang }: { minutes: number; lang: Lang }) {
 }
 
 const st = StyleSheet.create({
-  root: { flex: 1, backgroundColor: C.forest, paddingHorizontal: 20 },
+  root: { flex: 1, backgroundColor: C.glassDark, paddingHorizontal: 20 },
   top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
   title: { flex: 1, fontFamily: F.display, fontSize: 22, color: C.butter },
   close: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.butter, alignItems: "center", justifyContent: "center" },
   progress: { flexDirection: "row", gap: 6, marginTop: 18 },
   dot: { flex: 1, height: 5, borderRadius: 3, backgroundColor: "#3F6248" },
-  card: { flex: 1, marginTop: 24, backgroundColor: C.cream, borderRadius: R.lg, padding: 26, justifyContent: "center" },
+  card: { flex: 1, marginTop: 24, backgroundColor: C.glassSolid, borderWidth: 1, borderColor: C.glassLine, borderRadius: R.lg, padding: 26, justifyContent: "center" },
   stepLabel: { fontFamily: F.bold, color: C.leaf, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" },
   stepText: { fontFamily: F.display, fontSize: 28, lineHeight: 38, color: C.ink, marginTop: 12 },
   timer: { flexDirection: "row", alignItems: "center", gap: 16, marginTop: 28 },

@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Link } from "expo-router";
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
+import { ImageBackground, Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COURSE_LABELS, type Recipe } from "../data";
 import { useStore } from "../store";
@@ -126,35 +126,35 @@ export function BottomBar({ active }: { active: Tab }) {
 export function Screen({ children }: { children: ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={{ flex: 1, backgroundColor: C.cream }}>
+    <ImageBackground source={require("../../assets/bg.jpg")} resizeMode="cover" style={{ flex: 1, backgroundColor: C.sun }}>
       {children}
-      <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: insets.top, backgroundColor: C.cream }} />
-    </View>
+      <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: insets.top, backgroundColor: C.glassStrong }} />
+    </ImageBackground>
   );
 }
 
 const s = StyleSheet.create({
-  plateOuter: { backgroundColor: C.white, alignItems: "center", justifyContent: "center", shadowColor: C.forest, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
+  plateOuter: { backgroundColor: C.glassStrong, alignItems: "center", justifyContent: "center", shadowColor: C.forest, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   side: { position: "absolute", backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#F7F3DC", elevation: 3, shadowColor: "#24452F", shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   plateInner: { alignItems: "center", justifyContent: "center" },
-  chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: R.pill, backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
+  chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: R.pill, backgroundColor: C.glass, borderWidth: 1, borderColor: C.glassLine },
   chipActive: { backgroundColor: C.forest, borderColor: C.forest },
   chipText: { fontFamily: F.medium, color: C.forest, fontSize: 14 },
-  lang: { flexDirection: "row", backgroundColor: C.butter, borderRadius: R.pill, padding: 3 },
+  lang: { flexDirection: "row", backgroundColor: C.glass, borderWidth: 1, borderColor: C.glassLine, borderRadius: R.pill, padding: 3 },
   langBtn: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: R.pill },
   langText: { fontFamily: F.bold, fontSize: 12, color: C.forest },
   meta: { fontFamily: F.medium, fontSize: 12 },
-  card: { backgroundColor: C.white, borderRadius: R.md, padding: 14, gap: 6, borderWidth: 1, borderColor: C.line },
+  card: { backgroundColor: C.glass, borderRadius: R.md, padding: 14, gap: 6, borderWidth: 1, borderColor: C.glassLine },
   cardCourse: { fontFamily: F.medium, fontSize: 11, color: C.leaf, marginTop: 6 },
   cardTitle: { fontFamily: F.display, fontSize: 17, color: C.ink, lineHeight: 21 },
   score: { fontFamily: F.bold, fontSize: 12, color: C.leaf },
-  featured: { width: 230, marginTop: 70, backgroundColor: C.white, borderRadius: R.lg, paddingTop: 92, paddingHorizontal: 18, paddingBottom: 18, borderWidth: 1, borderColor: C.line },
+  featured: { width: 230, marginTop: 70, backgroundColor: C.glass, borderRadius: R.lg, paddingTop: 92, paddingHorizontal: 18, paddingBottom: 18, borderWidth: 1, borderColor: C.glassLine },
   featuredPlate: { position: "absolute", top: -70, alignSelf: "center" },
   featuredBody: { gap: 6, minHeight: 112 },
   featuredTitle: { fontFamily: F.display, fontSize: 22, color: C.ink, lineHeight: 26 },
   featuredDesc: { fontFamily: F.regular, fontSize: 13, color: C.muted, lineHeight: 18 },
   arrow: { position: "absolute", right: 0, bottom: 0, width: 64, height: 50, backgroundColor: C.forest, borderTopLeftRadius: R.md, borderBottomRightRadius: R.lg, alignItems: "center", justifyContent: "center" },
-  barWrap: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", justifyContent: "space-around", backgroundColor: C.white, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingTop: 10 },
+  barWrap: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", justifyContent: "space-around", backgroundColor: C.glassSolid, borderTopWidth: 1, borderTopColor: C.glassLine, paddingTop: 10 },
   barItem: { width: 64, height: 40, alignItems: "center", justifyContent: "center" },
   badge: { position: "absolute", top: 0, right: 10, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.sun, alignItems: "center", justifyContent: "center", paddingHorizontal: 4, borderWidth: 2, borderColor: C.white },
   badgeText: { fontFamily: F.bold, fontSize: 10, color: C.forest },

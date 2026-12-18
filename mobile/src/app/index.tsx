@@ -83,7 +83,7 @@ const st = StyleSheet.create({
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 20, paddingBottom: 16 },
   logo: { fontFamily: F.display, fontSize: 32, color: C.forest },
   hello: { fontFamily: F.regular, fontSize: 14, color: C.muted, marginTop: 2 },
-  searchWrap: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 20, paddingHorizontal: 16, backgroundColor: C.white, borderRadius: R.pill, borderWidth: 1, borderColor: C.line },
+  searchWrap: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 20, paddingHorizontal: 16, backgroundColor: C.glass, borderRadius: R.pill, borderWidth: 1, borderColor: C.glassLine },
   search: { flex: 1, paddingVertical: 12, fontFamily: F.regular, fontSize: 15, color: C.ink },
   section: { fontFamily: F.display, fontSize: 24, color: C.ink, marginTop: 24, marginLeft: 20 },
   chips: { gap: 8, paddingHorizontal: 20, paddingTop: 24, paddingBottom: 4 },
