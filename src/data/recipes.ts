@@ -2,6 +2,7 @@ import type { Recipe } from "@/lib/types";
 import { WORLD_RECIPES } from "./recipes-world";
 import { MG_RECIPES } from "./recipes-mg";
 import { ASIA_RECIPES } from "./recipes-asia";
+import { EUROPE_RECIPES } from "./recipes-europe";
 
 type Ing = Recipe["ingredients"][number];
 // i(id, qty, noteFr, noteEn). An empty noteFr means noteEn is the English quantity.
@@ -169,4 +170,4 @@ const MALAGASY_CLASSICS: Recipe[] = [
   },
 ];
 
-export const RECIPES: Recipe[] = [...MALAGASY_CLASSICS, ...MG_RECIPES, ...WORLD_RECIPES, ...ASIA_RECIPES];
+export const RECIPES: Recipe[] = [...MALAGASY_CLASSICS, ...MG_RECIPES, ...WORLD_RECIPES, ...ASIA_RECIPES, ...EUROPE_RECIPES];

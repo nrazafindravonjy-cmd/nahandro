@@ -143,6 +143,8 @@ export const INGREDIENTS: Ingredient[] = [
   I("cocoa", "Cacao", "Cocoa", "pantry", "Kakao"),
   I("tea", "Thé (Sahambavy)", "Tea", "pantry", "Dite"),
   I("coffee", "Café", "Coffee", "pantry", "Kafe"),
+  I("gelatin", "Gélatine en feuilles", "Gelatin sheets", "pantry", "Zelatina"),
+  I("cornstarch", "Maïzena (fécule de maïs)", "Cornstarch", "pantry", "Maizena"),
   I("baking_powder", "Levure chimique", "Baking powder", "pantry", "Levira"),
   I("yeast", "Levure boulangère", "Dry yeast", "pantry", "Levira"),
   I("water", "Eau", "Water", "pantry", "Rano"),
