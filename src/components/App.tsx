@@ -8,14 +8,22 @@ type Lang = "fr" | "en";
 type Course = (typeof COURSES)[number];
 
 const T = {
-  fr: { tagline: "Cuisinez le monde avec les produits de Madagascar", recipes: "Recettes", all: "Tout", myIngredients: "Mes ingrédients", search: "Rechercher un ingrédient…", clear: "Effacer", match: "ingrédients disponibles", noRecipe: "Aucune recette ne correspond.", min: "min", servings: "pers.", ingredients: "Ingrédients", steps: "Étapes", tips: "Astuce ", cook: "Mode cuisine", close: "Fermer", prev: "Précédent", next: "Suivant", step: "Étape", timer: "Minuteur", start: "Démarrer", stop: "Arrêter", done: "Terminé !", difficulty: { easy: "Facile", medium: "Moyen", hard: "Difficile" } },
-  en: { tagline: "Cook the world with Madagascar's ingredients", recipes: "Recipes", all: "All", myIngredients: "My ingredients", search: "Search an ingredient…", clear: "Clear", match: "ingredients on hand", noRecipe: "No recipe matches.", min: "min", servings: "servings", ingredients: "Ingredients", steps: "Steps", tips: "Tip", cook: "Cooking mode", close: "Close", prev: "Previous", next: "Next", step: "Step", timer: "Timer", start: "Start", stop: "Stop", done: "Done!", difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" } },
+  fr: { tagline: "Cuisinez le monde avec les produits de Madagascar", recipes: "Recettes", all: "Tout", searchRecipe: "Rechercher une recette…", allCuisines: "Toutes les cuisines", count: "recettes", more: "Voir plus", myIngredients: "Mes ingrédients", search: "Rechercher un ingrédient…", clear: "Effacer", match: "ingrédients disponibles", noRecipe: "Aucune recette ne correspond.", min: "min", servings: "pers.", ingredients: "Ingrédients", steps: "Étapes", tips: "Astuce ", cook: "Mode cuisine", close: "Fermer", prev: "Précédent", next: "Suivant", step: "Étape", timer: "Minuteur", start: "Démarrer", stop: "Arrêter", done: "Terminé !", difficulty: { easy: "Facile", medium: "Moyen", hard: "Difficile" } },
+  en: { tagline: "Cook the world with Madagascar's ingredients", recipes: "Recipes", all: "All", searchRecipe: "Search a recipe…", allCuisines: "All cuisines", count: "recipes", more: "Show more", myIngredients: "My ingredients", search: "Search an ingredient…", clear: "Clear", match: "ingredients on hand", noRecipe: "No recipe matches.", min: "min", servings: "servings", ingredients: "Ingredients", steps: "Steps", tips: "Tip", cook: "Cooking mode", close: "Close", prev: "Previous", next: "Next", step: "Step", timer: "Timer", start: "Start", stop: "Stop", done: "Done!", difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" } },
 };
+
+const normalize = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// Groups "Malgache / Chinoise" under its first cuisine for the filter.
+const cuisineGroup = (c: string) => c.split(/[\/(]/)[0].trim();
+const CUISINES = [...new Set(RECIPES.map((r) => cuisineGroup(r.cuisine)))].sort((a, b) => a.localeCompare(b, "fr"));
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("fr");
   const [course, setCourse] = useState<Course | "all">("all");
   const [have, setHave] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
+  const [cuisine, setCuisine] = useState("all");
+  const [limit, setLimit] = useState(24);
   const [open, setOpen] = useState<Recipe | null>(null);
   const t = T[lang];
 
@@ -28,13 +36,17 @@ export default function App() {
   const chooseLang = (l: Lang) => { setLang(l); localStorage.setItem("nahandro.lang", l); };
 
   const list = useMemo(() => {
-    const all = RECIPES.filter((r) => course === "all" || r.course === course);
+    const q = normalize(query);
+    const all = RECIPES.filter((r) =>
+      (course === "all" || r.course === course) &&
+      (cuisine === "all" || cuisineGroup(r.cuisine) === cuisine) &&
+      (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine}`).includes(q)));
     if (!have.length) return all.map((r) => ({ r, score: 0 }));
     return all
       .map((r) => ({ r, score: r.ingredients.filter((i) => have.includes(i.id)).length }))
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score);
-  }, [course, have]);
+  }, [course, cuisine, query, have]);
 
   return (
     <div className="min-h-screen bg-amber-50 text-stone-800">
@@ -55,16 +67,24 @@ export default function App() {
       <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[300px_1fr]">
         <IngredientPicker lang={lang} have={have} setHave={setHave} />
         <section>
+            <div className="mb-3 flex flex-wrap gap-2">
+              <input value={query} onChange={(e) => { setQuery(e.target.value); setLimit(24); }} placeholder={t.searchRecipe} className="min-w-48 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm outline-emerald-600" />
+              <select value={cuisine} onChange={(e) => { setCuisine(e.target.value); setLimit(24); }} className="rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm">
+                <option value="all">{t.allCuisines}</option>
+                {CUISINES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
             <div className="mb-4 flex flex-wrap gap-2">
               {(["all", ...COURSES] as const).map((c) => (
-                <button key={c} onClick={() => setCourse(c)} className={`rounded-full border px-3 py-1 text-sm ${course === c ? "border-emerald-700 bg-emerald-700 text-white" : "border-stone-300 bg-white hover:border-emerald-600"}`}>
+                <button key={c} onClick={() => { setCourse(c); setLimit(24); }} className={`rounded-full border px-3 py-1 text-sm ${course === c ? "border-emerald-700 bg-emerald-700 text-white" : "border-stone-300 bg-white hover:border-emerald-600"}`}>
                   {c === "all" ? t.all : COURSE_LABELS[c][lang]}
                 </button>
               ))}
             </div>
+            <p className="mb-3 text-sm text-stone-500">{list.length} {t.count}</p>
             {list.length === 0 ? <p className="text-stone-500">{t.noRecipe}</p> : (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {list.map(({ r, score }) => (
+                {list.slice(0, limit).map(({ r, score }) => (
                   <button key={r.slug} onClick={() => setOpen(r)} className="flex flex-col rounded-xl border border-stone-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                     <div className="mb-2 flex items-center gap-2 text-xs">
                       <span className="rounded bg-emerald-100 px-2 py-0.5 text-emerald-800">{COURSE_LABELS[r.course][lang]}</span>
@@ -82,6 +102,7 @@ export default function App() {
                 ))}
               </div>
             )}
+            {list.length > limit && <button onClick={() => setLimit(limit + 24)} className="mx-auto mt-6 block rounded-lg border border-emerald-700 px-5 py-2 text-emerald-800 hover:bg-emerald-50">{t.more} ({list.length - limit})</button>}
         </section>
       </main>
       {open && <RecipeView recipe={open} lang={lang} have={have} onClose={() => setOpen(null)} />}
