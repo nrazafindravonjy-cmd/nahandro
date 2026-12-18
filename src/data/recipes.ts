@@ -8,6 +8,7 @@ import { EVERYDAY_RECIPES } from "./recipes-everyday";
 import { BATCH6_RECIPES } from "./recipes-batch6";
 import { BATCH7_RECIPES } from "./recipes-batch7";
 import { ITALY_RECIPES } from "./recipes-italy";
+import { SPAIN_MEXICO_RECIPES } from "./recipes-spain-mexico";
 
 type Ing = Recipe["ingredients"][number];
 // i(id, qty, noteFr, noteEn). An empty noteFr means noteEn is the English quantity.
@@ -175,4 +176,4 @@ const MALAGASY_CLASSICS: Recipe[] = [
   },
 ];
 
-export const RECIPES: Recipe[] = [...MALAGASY_CLASSICS, ...MG_RECIPES, ...WORLD_RECIPES, ...ASIA_RECIPES, ...EUROPE_RECIPES, ...AFRICA_AMERICAS_RECIPES, ...EVERYDAY_RECIPES, ...BATCH6_RECIPES, ...BATCH7_RECIPES, ...ITALY_RECIPES];
+export const RECIPES: Recipe[] = [...MALAGASY_CLASSICS, ...MG_RECIPES, ...WORLD_RECIPES, ...ASIA_RECIPES, ...EUROPE_RECIPES, ...AFRICA_AMERICAS_RECIPES, ...EVERYDAY_RECIPES, ...BATCH6_RECIPES, ...BATCH7_RECIPES, ...ITALY_RECIPES, ...SPAIN_MEXICO_RECIPES];
