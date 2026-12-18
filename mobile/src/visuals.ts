@@ -7,9 +7,9 @@ const ING_EMOJI: Record<string, string> = {
   potato: "🥔", taro: "🥔", yam: "🥔", tomato: "🍅", onion: "🧅", garlic: "🧄", spring_onion: "🌱", carrot: "🥕",
   cabbage: "🥬", chinese_cabbage: "🥬", green_beans: "🫛", eggplant: "🍆", zucchini: "🥒", pumpkin: "🎃", cucumber: "🥒",
   bell_pepper: "🫑", leek: "🥬", lettuce: "🥬", mushroom: "🍄", avocado: "🥑", banana: "🍌", plantain: "🍌", mango: "🥭",
-  pineapple: "🍍", coconut: "🥥", coconut_milk: "🥥", lemon: "🍋", lime: "🍋", orange: "🍊", strawberry: "🍓", apple: "🍎",
+  pineapple: "🍍", coconut: "🥥", coconut_milk: "🥥", lemon: "🍋", lime: "🍋", orange: "🍊", strawberry: "🍓", apple: "🍎", pear: "🍐", peach: "🍑", plum: "🍑", grape: "🍇", mulberry: "🫐", melon: "🍈", soursop: "🍈", custard_apple: "🍈", mangosteen: "🟣", persimmon: "🍅", jujube: "🔴",
   peanuts: "🥜", cashew: "🥜", zebu_beef: "🥩", pork: "🥓", chicken: "🍗", duck: "🦆", lamb: "🍖", goat: "🍖", eggs: "🥚",
-  sausage: "🌭", fish: "🐟", tilapia: "🐟", tuna: "🐟", shrimp: "🦐", dried_shrimp: "🦐", crab: "🦀", lobster: "🦞",
+  sausage: "🌭", fish: "🐟", tilapia: "🐟", tuna: "🐟", shrimp: "🦐", dried_shrimp: "🦐", crab: "🦀", lobster: "🦞", giant_prawns: "🦐", oysters: "🦪", eel: "🐍", foie_gras: "🦆", condensed_milk: "🥫", vermicelli: "🍜", pumpkin_leaves: "🥬",
   squid: "🦑", octopus: "🐙", milk: "🥛", butter: "🧈", cheese: "🧀", honey: "🍯", chili: "🌶️", ginger: "🫚",
   coffee: "☕", tea: "🍵", cocoa: "🍫", sugar: "🍬", salt: "🧂", water: "💧", vanilla: "🌿", rum: "🥃",
 };

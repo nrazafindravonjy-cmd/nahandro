@@ -291,9 +291,9 @@ export const ASIA_RECIPES = [
      ["Servez tiède, parsemé de sésame.", "Serve warm, sprinkled with sesame."]]),
   R("cafe-glace-vietnamien", "Vietnamienne", "drink", 4, 10, 5, "easy",
     ["Café glacé vietnamien", "Vietnamese iced coffee"],
-    ["Café fort sur lait concentré maison et glaçons.", "Strong coffee over homemade condensed milk and ice."],
-    [["coffee", "6 c. à soupe", "6 tbsp", "moulu", "ground"], ["water", "400 ml", "400 ml", "bouillante", "boiling"], ["milk", "300 ml"], ["sugar", "100 g"]],
-    [["Faites réduire le lait avec le sucre de moitié pour obtenir un lait concentré, puis laissez refroidir.", "Reduce the milk with the sugar by half to make condensed milk, then cool.", 25],
+    ["Café fort sur lait concentré sucré et glaçons.", "Strong coffee over sweetened condensed milk and ice."],
+    [["coffee", "6 c. à soupe", "6 tbsp", "moulu", "ground"], ["water", "400 ml", "400 ml", "bouillante", "boiling"], ["condensed_milk", "8 c. à soupe", "8 tbsp"]],
+    [
      ["Préparez un café très fort.", "Brew a very strong coffee."],
      ["Versez 2 c. à soupe de lait concentré dans chaque verre, ajoutez des glaçons et le café.", "Put 2 tbsp condensed milk in each glass, add ice and the coffee."]]),
 ];

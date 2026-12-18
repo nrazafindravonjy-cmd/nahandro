@@ -6,6 +6,7 @@ import { COURSE_LABELS, type Recipe } from "../data";
 import { useStore } from "../store";
 import { C, F, R } from "../theme";
 import { T } from "../i18n";
+import { formatMinutes, totalMinutes } from "../../../src/data/time";
 import { dishEmoji, plateColor } from "../visuals";
 
 export function Plate({ recipe, size }: { recipe: Recipe; size: number }) {
@@ -45,7 +46,7 @@ export function Meta({ recipe, light }: { recipe: Recipe; light?: boolean }) {
   const color = light ? C.butter : C.muted;
   return (
     <View style={{ flexDirection: "row", gap: 12, flexWrap: "wrap" }}>
-      <Text style={[s.meta, { color }]}>⏱ {recipe.prepMinutes + recipe.cookMinutes} {t.min}</Text>
+      <Text style={[s.meta, { color }]}>⏱ {formatMinutes(totalMinutes(recipe))}</Text>
       <Text style={[s.meta, { color }]}>👥 {recipe.servings}</Text>
       <Text style={[s.meta, { color }]}>{t.difficulty[recipe.difficulty]}</Text>
     </View>

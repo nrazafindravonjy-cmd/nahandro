@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
+import { formatMinutes, totalMinutes } from "@/data/time";
 import { CATEGORY_LABELS, INGREDIENTS, INGREDIENT_MAP, type Category } from "@/data/ingredients";
 import { RECIPES } from "@/data/recipes";
 import { COURSES, COURSE_LABELS, type Recipe } from "@/lib/types";
@@ -93,7 +94,7 @@ export default function App() {
                     <h3 className="text-lg font-semibold">{r.title[lang]}</h3>
                     <p className="mt-1 line-clamp-3 flex-1 text-sm text-stone-600">{r.description[lang]}</p>
                     <div className="mt-3 flex gap-3 text-xs text-stone-500">
-                      <span>⏱ {r.prepMinutes + r.cookMinutes} {t.min}</span>
+                      <span>⏱ {formatMinutes(totalMinutes(r))}</span>
                       <span>👥 {r.servings}</span>
                       <span>{t.difficulty[r.difficulty]}</span>
                     </div>
@@ -157,7 +158,7 @@ function RecipeView({ recipe: r, lang, have, onClose }: { recipe: Recipe; lang: 
         </div>
         <p className="mt-2 text-stone-600">{r.description[lang]}</p>
         <div className="mt-3 flex flex-wrap gap-4 text-sm text-stone-500">
-          <span>⏱ {r.prepMinutes} + {r.cookMinutes} {t.min}</span><span>👥 {r.servings} {t.servings}</span><span>{t.difficulty[r.difficulty]}</span>
+          <span>⏱ {formatMinutes(totalMinutes(r))}</span><span>👥 {r.servings} {t.servings}</span><span>{t.difficulty[r.difficulty]}</span>
         </div>
 
         {cooking ? (

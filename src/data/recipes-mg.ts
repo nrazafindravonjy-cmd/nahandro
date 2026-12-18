@@ -215,7 +215,7 @@ export const MG_RECIPES = [
   R("punch-coco", "Réunionnaise", "drink", 8, 10, 0, "easy",
     ["Punch coco", "Coconut punch"],
     ["Punch crémeux au rhum, coco et vanille (avec modération).", "A creamy rum, coconut and vanilla punch (drink responsibly)."],
-    [["coconut_milk", "400 ml"], ["milk", "300 ml", "300 ml", "réduit sucré maison", "home-made sweetened reduced"], ["rum", "250 ml"], ["sugar", "80 g"], ["vanilla", "1 gousse", "1 pod"], ["nutmeg", "1 pincée", "1 pinch"]],
+    [["coconut_milk", "400 ml"], ["condensed_milk", "300 g"], ["rum", "250 ml"], ["vanilla", "1 gousse", "1 pod"], ["nutmeg", "1 pincée", "1 pinch"]],
     [["Mixez tous les ingrédients ensemble.", "Blend all the ingredients together."],
      ["Laissez infuser au frais au moins 24 heures, puis servez glacé.", "Chill for at least 24 hours, then serve cold."]]),
   R("rhum-arrange-vanille", "Malgache", "drink", 15, 15, 0, "easy",
