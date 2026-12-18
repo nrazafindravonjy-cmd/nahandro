@@ -8,14 +8,21 @@ import { useStore } from "../store";
 import { C, F, R } from "../theme";
 import { T } from "../i18n";
 import { formatMinutes, totalMinutes } from "../../../src/data/time";
-import { dishEmoji, plateColor } from "../visuals";
+import { recipeLook } from "../visuals";
 
 export function Plate({ recipe, size }: { recipe: Recipe; size: number }) {
+  const look = recipeLook(recipe);
+  const d = size * 0.36;
   return (
     <View style={[s.plateOuter, { width: size, height: size, borderRadius: size / 2 }]}>
-      <View style={[s.plateInner, { width: size * 0.8, height: size * 0.8, borderRadius: size * 0.4, backgroundColor: plateColor(recipe.slug) }]}>
-        <Text style={{ fontSize: size * 0.38 }}>{dishEmoji(recipe)}</Text>
+      <View style={[s.plateInner, { width: size * 0.8, height: size * 0.8, borderRadius: size * 0.4, backgroundColor: look.bg }]}>
+        <Text style={{ fontSize: size * 0.38 }}>{look.main}</Text>
       </View>
+      {look.side && (
+        <View style={[s.side, { width: d, height: d, borderRadius: d / 2, right: -size * 0.02, bottom: size * 0.02 }]}>
+          <Text style={{ fontSize: d * 0.55 }}>{look.side}</Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -107,7 +114,7 @@ export function BottomBar({ active }: { active: Tab }) {
           <Link key={it.key} href={it.href} replace asChild>
             <Pressable accessibilityRole="tab" accessibilityLabel={it.label} accessibilityState={{ selected: on }} hitSlop={8} style={s.barItem}>
               <Ionicons name={on ? it.icon : (`${it.icon}-outline` as const)} size={27} color={C.forest} />
-              {!!it.badge && <View style={s.badge}><Text style={s.badgeText}>{it.badge > 99 ? "99+" : it.badge}</Text></View>}
+              {!!it.badge && !on && <View style={s.badge}><Text style={s.badgeText}>{it.badge > 99 ? "99+" : it.badge}</Text></View>}
             </Pressable>
           </Link>
         );
@@ -128,6 +135,7 @@ export function Screen({ children }: { children: ReactNode }) {
 
 const s = StyleSheet.create({
   plateOuter: { backgroundColor: C.white, alignItems: "center", justifyContent: "center", shadowColor: C.forest, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
+  side: { position: "absolute", backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#F7F3DC", elevation: 3, shadowColor: "#24452F", shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   plateInner: { alignItems: "center", justifyContent: "center" },
   chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: R.pill, backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
   chipActive: { backgroundColor: C.forest, borderColor: C.forest },
