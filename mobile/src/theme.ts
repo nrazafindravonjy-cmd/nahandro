@@ -1,0 +1,21 @@
+// Yellow & green palette, Gloock (display serif) + Hanken Grotesk (text).
+export const C = {
+  cream: "#F7F3DC",
+  butter: "#F1E6A6",
+  sun: "#E9C93F",
+  sage: "#DCE4C3",
+  leaf: "#5E8150",
+  forest: "#24452F",
+  ink: "#1C2A1F",
+  muted: "#6B7362",
+  white: "#FFFDF2",
+  line: "#E4DDB8",
+};
+export const F = {
+  display: "Gloock_400Regular",
+  regular: "HankenGrotesk_400Regular",
+  medium: "HankenGrotesk_500Medium",
+  semibold: "HankenGrotesk_600SemiBold",
+  bold: "HankenGrotesk_700Bold",
+};
+export const R = { sm: 12, md: 20, lg: 28, pill: 999 };

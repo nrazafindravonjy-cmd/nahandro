@@ -1,0 +1,92 @@
+import { useMemo, useState } from "react";
+import { FlatList, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { BottomBar, Chip, FeaturedCard, LangToggle, RecipeCard, Screen } from "../components/ui";
+import { COURSES, COURSE_LABELS, RECIPES, type Course } from "../data";
+import { T } from "../i18n";
+import { useStore } from "../store";
+import { C, F, R } from "../theme";
+
+const normalize = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+// A different set of featured recipes each day.
+function featuredToday() {
+  const day = Math.floor(Date.now() / 86_400_000);
+  return Array.from({ length: 6 }, (_, k) => RECIPES[(day * 7 + k * 53) % RECIPES.length]);
+}
+
+export default function Home() {
+  const insets = useSafeAreaInsets();
+  const { lang, have } = useStore();
+  const t = T[lang];
+  const [query, setQuery] = useState("");
+  const [course, setCourse] = useState<Course | "all">("all");
+  const featured = useMemo(featuredToday, []);
+
+  const list = useMemo(() => {
+    const q = normalize(query);
+    return RECIPES.filter((r) => (course === "all" || r.course === course) &&
+      (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine}`).includes(q)))
+      .map((r) => ({ r, score: r.ingredients.filter((i) => have.includes(i.id)).length }))
+      .sort((a, b) => (have.length ? b.score - a.score : 0));
+  }, [query, course, have]);
+
+  const header = (
+    <View>
+      <View style={[st.top, { paddingTop: insets.top + 12 }]}>
+        <View>
+          <Text style={st.logo}>Nahandro</Text>
+          <Text style={st.hello}>{t.hello}</Text>
+        </View>
+        <LangToggle />
+      </View>
+      <View style={st.searchWrap}>
+        <Text style={{ fontSize: 16 }}>🔎</Text>
+        <TextInput value={query} onChangeText={setQuery} placeholder={t.search} placeholderTextColor={C.muted} style={st.search} />
+      </View>
+      {!query && course === "all" && (
+        <>
+          <Text style={st.section}>{t.featured}</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 16, paddingHorizontal: 20 }}>
+            {featured.map((r) => <FeaturedCard key={r.slug} recipe={r} />)}
+          </ScrollView>
+        </>
+      )}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chips}>
+        <Chip label={t.all} active={course === "all"} onPress={() => setCourse("all")} />
+        {COURSES.map((c) => <Chip key={c} label={COURSE_LABELS[c][lang]} active={course === c} onPress={() => setCourse(c)} />)}
+      </ScrollView>
+      <Text style={st.count}>{list.length} {t.count}</Text>
+    </View>
+  );
+
+  return (
+    <Screen>
+      <FlatList
+        data={list}
+        keyExtractor={(x) => x.r.slug}
+        numColumns={2}
+        ListHeaderComponent={header}
+        ListEmptyComponent={<Text style={st.empty}>{t.none}</Text>}
+        columnWrapperStyle={{ gap: 12, paddingHorizontal: 20 }}
+        contentContainerStyle={{ gap: 12, paddingBottom: 120 }}
+        renderItem={({ item }) => <RecipeCard recipe={item.r} score={have.length ? item.score : undefined} style={{ flex: 1 }} />}
+        initialNumToRender={10}
+        keyboardShouldPersistTaps="handled"
+      />
+      <BottomBar active="home" />
+    </Screen>
+  );
+}
+
+const st = StyleSheet.create({
+  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 20, paddingBottom: 16 },
+  logo: { fontFamily: F.display, fontSize: 32, color: C.forest },
+  hello: { fontFamily: F.regular, fontSize: 14, color: C.muted, marginTop: 2 },
+  searchWrap: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 20, paddingHorizontal: 16, backgroundColor: C.white, borderRadius: R.pill, borderWidth: 1, borderColor: C.line },
+  search: { flex: 1, paddingVertical: 12, fontFamily: F.regular, fontSize: 15, color: C.ink },
+  section: { fontFamily: F.display, fontSize: 24, color: C.ink, marginTop: 24, marginLeft: 20 },
+  chips: { gap: 8, paddingHorizontal: 20, paddingTop: 24, paddingBottom: 4 },
+  count: { fontFamily: F.medium, fontSize: 13, color: C.muted, marginLeft: 20, marginTop: 12, marginBottom: 4 },
+  empty: { fontFamily: F.regular, color: C.muted, textAlign: "center", marginTop: 40 },
+});

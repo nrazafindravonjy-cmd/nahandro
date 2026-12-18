@@ -1,0 +1,18 @@
+// Shared with the web app: the recipes and the Malagasy ingredient list live in ../../src/data.
+import type { Recipe } from "../../src/lib/types";
+export type { Recipe };
+export { RECIPES } from "../../src/data/recipes";
+export { INGREDIENTS, INGREDIENT_MAP, CATEGORY_LABELS } from "../../src/data/ingredients";
+export type { Category, Ingredient } from "../../src/data/ingredients";
+
+export const COURSES = ["starter", "main", "side", "dessert", "snack", "breakfast", "drink"] as const;
+export type Course = (typeof COURSES)[number];
+export const COURSE_LABELS: Record<Course, { fr: string; en: string }> = {
+  starter: { fr: "Entrées", en: "Starters" },
+  main: { fr: "Plats", en: "Mains" },
+  side: { fr: "Accompagnements", en: "Sides" },
+  dessert: { fr: "Desserts", en: "Desserts" },
+  snack: { fr: "En-cas", en: "Snacks" },
+  breakfast: { fr: "Petit-déj", en: "Breakfast" },
+  drink: { fr: "Boissons", en: "Drinks" },
+};

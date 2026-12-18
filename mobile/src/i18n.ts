@@ -1,0 +1,25 @@
+export type Lang = "fr" | "en";
+export const T = {
+  fr: {
+    hello: "Qu'est-ce qu'on cuisine aujourd'hui ?", search: "Rechercher une recette…", all: "Tout",
+    featured: "À la une", recipes: "Recettes", count: "recettes", more: "Voir plus",
+    min: "min", servings: "pers.", ingredients: "Ingrédients", steps: "Étapes", tip: "Astuce",
+    cook: "Commencer à cuisiner", step: "Étape", next: "Suivant", prev: "Précédent", done: "Bon appétit !",
+    start: "Démarrer", pause: "Pause", reset: "Reprendre", timeUp: "Temps écoulé",
+    pantry: "Mon panier", pantryHint: "Cochez ce que vous avez : on vous propose les recettes qui collent.",
+    pantrySearch: "Rechercher un ingrédient…", clear: "Effacer", match: "ingrédients en main", seeRecipes: "Voir les recettes",
+    favorites: "Favoris", noFav: "Touchez le cœur d'une recette pour la garder ici.", none: "Aucune recette ne correspond.",
+    difficulty: { easy: "Facile", medium: "Moyen", hard: "Difficile" },
+  },
+  en: {
+    hello: "What are we cooking today?", search: "Search a recipe…", all: "All",
+    featured: "Featured", recipes: "Recipes", count: "recipes", more: "Show more",
+    min: "min", servings: "servings", ingredients: "Ingredients", steps: "Steps", tip: "Tip",
+    cook: "Start cooking", step: "Step", next: "Next", prev: "Back", done: "Enjoy your meal!",
+    start: "Start", pause: "Pause", reset: "Restart", timeUp: "Time's up",
+    pantry: "My basket", pantryHint: "Tick what you have and we'll suggest matching recipes.",
+    pantrySearch: "Search an ingredient…", clear: "Clear", match: "ingredients on hand", seeRecipes: "See recipes",
+    favorites: "Favourites", noFav: "Tap a recipe's heart to keep it here.", none: "No recipe matches.",
+    difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
+  },
+};
