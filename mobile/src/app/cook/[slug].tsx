@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from "expo-router";
+import { useKeepAwake } from "expo-keep-awake";
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, Vibration, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,6 +15,7 @@ export default function CookScreen() {
   const { lang } = useStore();
   const t = T[lang];
   const [step, setStep] = useState(0);
+  useKeepAwake();
   if (!recipe) return null;
   const current = recipe.steps[step];
   const last = step === recipe.steps.length - 1;

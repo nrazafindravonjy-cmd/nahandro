@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
-import { FlatList, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, FeaturedCard, LangToggle, RecipeCard, Screen } from "../components/ui";
 import { COURSES, COURSE_LABELS, RECIPES, type Course } from "../data";
 import { T } from "../i18n";
-import { useStore } from "../store";
+import { hasIng, useStore } from "../store";
 import { C, F, R } from "../theme";
 
 const normalize = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -27,7 +27,7 @@ export default function Home() {
     const q = normalize(query);
     return RECIPES.filter((r) => (course === "all" || r.course === course) &&
       (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine}`).includes(q)))
-      .map((r) => ({ r, score: r.ingredients.filter((i) => have.includes(i.id)).length }))
+      .map((r) => ({ r, score: r.ingredients.filter((i) => hasIng(have, i.id)).length }))
       .sort((a, b) => (have.length ? b.score - a.score : 0));
   }, [query, course, have]);
 
@@ -67,7 +67,7 @@ export default function Home() {
         keyExtractor={(x) => x.r.slug}
         numColumns={2}
         ListHeaderComponent={header}
-        ListEmptyComponent={<Text style={st.empty}>{t.none}</Text>}
+        ListEmptyComponent={<View style={{ alignItems: "center", marginTop: 40, gap: 14 }}><Text style={st.empty}>{t.none}</Text><Pressable onPress={() => { setQuery(""); setCourse("all"); }} style={st.reset}><Text style={st.resetText}>{t.reset2}</Text></Pressable></View>}
         columnWrapperStyle={{ gap: 12, paddingHorizontal: 20 }}
         contentContainerStyle={{ gap: 12, paddingBottom: 120 }}
         renderItem={({ item }) => <RecipeCard recipe={item.r} score={have.length ? item.score : undefined} style={{ flex: 1 }} />}
@@ -88,5 +88,7 @@ const st = StyleSheet.create({
   section: { fontFamily: F.display, fontSize: 24, color: C.ink, marginTop: 24, marginLeft: 20 },
   chips: { gap: 8, paddingHorizontal: 20, paddingTop: 24, paddingBottom: 4 },
   count: { fontFamily: F.medium, fontSize: 13, color: C.muted, marginLeft: 20, marginTop: 12, marginBottom: 4 },
-  empty: { fontFamily: F.regular, color: C.muted, textAlign: "center", marginTop: 40 },
+  empty: { fontFamily: F.regular, color: C.muted, textAlign: "center" },
+  reset: { backgroundColor: C.forest, borderRadius: R.pill, paddingHorizontal: 20, paddingVertical: 10 },
+  resetText: { fontFamily: F.semibold, color: C.white },
 });

@@ -8,7 +8,7 @@ export const T = {
     start: "Démarrer", pause: "Pause", reset: "Reprendre", timeUp: "Temps écoulé",
     pantry: "Mon panier", pantryHint: "Cochez ce que vous avez : on vous propose les recettes qui collent.",
     pantrySearch: "Rechercher un ingrédient…", clear: "Effacer", match: "ingrédients en main", seeRecipes: "Voir les recettes",
-    favorites: "Favoris", noFav: "Touchez le cœur d'une recette pour la garder ici.", none: "Aucune recette ne correspond.",
+    favorites: "Favoris", noFav: "Touchez le cœur d'une recette pour la garder ici.", none: "Aucune recette ne correspond.", reset2: "Réinitialiser", missing: "Il manque", allHave: "Tout est là ✓", youHave: "Vous avez", noMatch: "Cochez quelques ingrédients pour voir les recettes possibles.",
     difficulty: { easy: "Facile", medium: "Moyen", hard: "Difficile" },
   },
   en: {
@@ -19,7 +19,7 @@ export const T = {
     start: "Start", pause: "Pause", reset: "Restart", timeUp: "Time's up",
     pantry: "My basket", pantryHint: "Tick what you have and we'll suggest matching recipes.",
     pantrySearch: "Search an ingredient…", clear: "Clear", match: "ingredients on hand", seeRecipes: "See recipes",
-    favorites: "Favourites", noFav: "Tap a recipe's heart to keep it here.", none: "No recipe matches.",
+    favorites: "Favourites", noFav: "Tap a recipe's heart to keep it here.", none: "No recipe matches.", reset2: "Reset filters", missing: "Missing", allHave: "You have it all ✓", youHave: "You have", noMatch: "Tick a few ingredients to see what you can cook.",
     difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" },
   },
 };

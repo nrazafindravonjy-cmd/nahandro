@@ -48,3 +48,7 @@ export function useStore() {
   if (!s) throw new Error("useStore must be used inside StoreProvider");
   return s;
 }
+
+// Basics every kitchen has: always counted as available when matching recipes.
+export const STAPLES = new Set(["water", "salt", "black_pepper", "vegetable_oil"]);
+export const hasIng = (have: string[], id: string) => STAPLES.has(id) || have.includes(id);

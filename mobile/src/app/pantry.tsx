@@ -2,10 +2,10 @@ import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { BottomBar, RecipeCard, Screen } from "../components/ui";
+import { BottomBar, Chip, RecipeCard, Screen } from "../components/ui";
 import { CATEGORY_LABELS, INGREDIENTS, RECIPES, type Category } from "../data";
 import { T } from "../i18n";
-import { useStore } from "../store";
+import { hasIng, useStore } from "../store";
 import { C, F, R } from "../theme";
 import { ingredientEmoji } from "../visuals";
 
@@ -16,17 +16,18 @@ export default function Pantry() {
   const { lang, have, toggleHave, clearHave } = useStore();
   const t = T[lang];
   const [q, setQ] = useState("");
+  const [cat, setCat] = useState<Category | "all">("all");
   const query = normalize(q);
 
-  const groups = (Object.keys(CATEGORY_LABELS) as Category[]).map((c) => ({
+  const groups = (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => cat === "all" || c === cat).map((c) => ({
     c, items: INGREDIENTS.filter((i) => i.category === c && (!query || normalize(`${i.fr} ${i.en} ${i.mg ?? ""}`).includes(query))),
   })).filter((g) => g.items.length);
 
   const best = useMemo(() => RECIPES
-    .map((r) => ({ r, score: r.ingredients.filter((i) => have.includes(i.id)).length }))
+    .map((r) => ({ r, score: r.ingredients.filter((i) => hasIng(have, i.id)).length }))
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score / b.r.ingredients.length - a.score / a.r.ingredients.length)
-    .slice(0, 6), [have]);
+    .sort((a, b) => (a.r.ingredients.length - a.score) - (b.r.ingredients.length - b.score) || b.score - a.score)
+    .slice(0, 10), [have]);
 
   return (
     <Screen>
@@ -38,6 +39,7 @@ export default function Pantry() {
         <Text style={st.hint}>{t.pantryHint}</Text>
         <TextInput value={q} onChangeText={setQ} placeholder={t.pantrySearch} placeholderTextColor={C.muted} style={st.search} />
 
+        {have.length === 0 && <Text style={st.empty}>{t.noMatch}</Text>}
         {best.length > 0 && (
           <>
             <Text style={st.section}>{t.seeRecipes}</Text>
@@ -47,6 +49,10 @@ export default function Pantry() {
           </>
         )}
 
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingTop: 24 }}>
+          <Chip label={t.all} active={cat === "all"} onPress={() => setCat("all")} />
+          {(Object.keys(CATEGORY_LABELS) as Category[]).map((c) => <Chip key={c} label={CATEGORY_LABELS[c][lang]} active={cat === c} onPress={() => setCat(c)} />)}
+        </ScrollView>
         {groups.map(({ c, items }) => (
           <View key={c} style={{ marginTop: 20 }}>
             <Text style={st.group}>{CATEGORY_LABELS[c][lang]}</Text>
@@ -84,6 +90,7 @@ const st = StyleSheet.create({
   tile: { width: "23%", aspectRatio: 0.9, borderRadius: R.md, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, alignItems: "center", justifyContent: "center", padding: 6, gap: 4 },
   tileOn: { backgroundColor: C.forest, borderColor: C.forest },
   tileText: { fontFamily: F.medium, fontSize: 11, color: C.ink, textAlign: "center" },
+  empty: { fontFamily: F.regular, color: C.leaf, fontSize: 14, marginHorizontal: 20, marginTop: 16, padding: 14, borderRadius: R.md, backgroundColor: C.sage },
   cta: { margin: 20, backgroundColor: C.sun, borderRadius: R.pill, paddingVertical: 16, alignItems: "center" },
   ctaText: { fontFamily: F.bold, color: C.forest, fontSize: 16 },
 });

@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Meta, Plate, Screen } from "../../components/ui";
 import { COURSE_LABELS, INGREDIENT_MAP, RECIPES } from "../../data";
 import { T } from "../../i18n";
-import { useStore } from "../../store";
+import { hasIng, useStore } from "../../store";
 import { C, F, R } from "../../theme";
 import { ingredientEmoji } from "../../visuals";
 
@@ -16,6 +16,7 @@ export default function RecipeScreen() {
   const t = T[lang];
   if (!recipe) return <Screen><Text style={{ margin: 40 }}>404</Text></Screen>;
   const fav = favorites.includes(recipe.slug);
+  const owned = recipe.ingredients.filter((i) => hasIng(have, i.id)).length;
 
   return (
     <Screen>
@@ -38,21 +39,25 @@ export default function RecipeScreen() {
           <Meta recipe={recipe} />
           <Text style={st.desc}>{recipe.description[lang]}</Text>
 
-          <Text style={st.section}>{t.ingredients}</Text>
-        </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: 20 }}>
+          <View style={st.ingHead}>
+            <Text style={st.section}>{t.ingredients}</Text>
+            {have.length > 0 && <Text style={st.owned}>{t.youHave} {owned}/{recipe.ingredients.length}</Text>}
+          </View>
           {recipe.ingredients.map((ing, k) => {
-            const owned = have.includes(ing.id);
+            const on = hasIng(have, ing.id);
             return (
-              <View key={k} style={[st.tile, owned && { borderColor: C.leaf, backgroundColor: C.sage }]}>
-                <Text style={{ fontSize: 28 }}>{ingredientEmoji(ing.id)}</Text>
-                <Text style={st.tileName} numberOfLines={2}>{INGREDIENT_MAP.get(ing.id)?.[lang] ?? ing.id}</Text>
-                <Text style={st.tileQty} numberOfLines={2}>{ing.quantity[lang]}</Text>
-                {ing.note?.[lang] ? <Text style={st.tileNote} numberOfLines={2}>{ing.note[lang]}</Text> : null}
+              <View key={k} style={st.ing}>
+                <View style={[st.ingIcon, on && { backgroundColor: C.sage }]}><Text style={{ fontSize: 22 }}>{ingredientEmoji(ing.id)}</Text></View>
+                <View style={{ flex: 1 }}>
+                  <Text style={st.ingName}>{INGREDIENT_MAP.get(ing.id)?.[lang] ?? ing.id}</Text>
+                  {ing.note?.[lang] ? <Text style={st.ingNote}>{ing.note[lang]}</Text> : null}
+                </View>
+                <Text style={st.ingQty}>{ing.quantity[lang]}</Text>
+                {have.length > 0 && <Text style={{ color: on ? C.leaf : C.line, fontSize: 16, width: 18 }}>{on ? "✓" : "○"}</Text>}
               </View>
             );
           })}
-        </ScrollView>
+        </View>
 
         <View style={st.body}>
           <Text style={st.section}>{t.steps}</Text>
@@ -93,10 +98,13 @@ const st = StyleSheet.create({
   title: { fontFamily: F.display, fontSize: 32, color: C.ink, lineHeight: 38 },
   desc: { fontFamily: F.regular, fontSize: 15, color: C.muted, lineHeight: 22, marginTop: 4 },
   section: { fontFamily: F.display, fontSize: 22, color: C.ink, marginTop: 22, marginBottom: 6 },
-  tile: { width: 96, padding: 10, borderRadius: R.md, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, alignItems: "center", gap: 4 },
-  tileName: { fontFamily: F.semibold, fontSize: 12, color: C.ink, textAlign: "center" },
-  tileQty: { fontFamily: F.regular, fontSize: 11, color: C.muted, textAlign: "center" },
-  tileNote: { fontFamily: F.regular, fontSize: 10, color: C.leaf, textAlign: "center" },
+  ingHead: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  owned: { fontFamily: F.semibold, fontSize: 13, color: C.leaf },
+  ing: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.line },
+  ingIcon: { width: 44, height: 44, borderRadius: R.md, backgroundColor: C.white, alignItems: "center", justifyContent: "center" },
+  ingName: { fontFamily: F.semibold, fontSize: 15, color: C.ink },
+  ingNote: { fontFamily: F.regular, fontSize: 12, color: C.muted },
+  ingQty: { fontFamily: F.medium, fontSize: 14, color: C.forest, maxWidth: 120, textAlign: "right" },
   step: { flexDirection: "row", gap: 12, marginBottom: 12 },
   stepNum: { width: 30, height: 30, borderRadius: 15, backgroundColor: C.forest, alignItems: "center", justifyContent: "center" },
   stepNumText: { fontFamily: F.bold, color: C.white, fontSize: 13 },

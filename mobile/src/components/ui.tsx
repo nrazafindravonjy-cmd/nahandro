@@ -61,7 +61,11 @@ export function RecipeCard({ recipe, score, style }: { recipe: Recipe; score?: n
         <Text style={s.cardCourse}>{COURSE_LABELS[recipe.course][lang]} · {recipe.cuisine}</Text>
         <Text style={s.cardTitle} numberOfLines={2}>{recipe.title[lang]}</Text>
         <Meta recipe={recipe} />
-        {score !== undefined && score > 0 && <Text style={s.score}>✓ {score}/{recipe.ingredients.length}</Text>}
+        {score !== undefined && score > 0 && (
+          <Text style={[s.score, score < recipe.ingredients.length && { color: C.muted }]}>
+            {score === recipe.ingredients.length ? T[lang].allHave : `${T[lang].missing} ${recipe.ingredients.length - score}`}
+          </Text>
+        )}
       </Pressable>
     </Link>
   );
@@ -98,7 +102,7 @@ export function BottomBar({ active }: { active: Tab }) {
       <View style={s.bar}>
         {items.map((it) => (
           <Link key={it.key} href={it.href} replace asChild>
-            <Pressable style={StyleSheet.flatten([s.barItem, active === it.key ? s.barItemActive : null])}>
+            <Pressable accessibilityRole="tab" accessibilityLabel={it.label} accessibilityState={{ selected: active === it.key }} style={StyleSheet.flatten([s.barItem, active === it.key ? s.barItemActive : null])}>
               <Text style={{ fontSize: 16, color: active === it.key ? C.forest : C.butter }}>{it.icon}</Text>
               {active === it.key && <Text style={s.barLabel}>{it.label}</Text>}
               {!!it.badge && active !== it.key && <View style={s.badge}><Text style={s.badgeText}>{it.badge}</Text></View>}
