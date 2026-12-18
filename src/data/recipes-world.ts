@@ -1,10 +1,10 @@
 import type { Recipe } from "@/lib/types";
 
-type IngT = [id: string, fr: string, en?: string, noteFr?: string, noteEn?: string];
-type StepT = [fr: string, en: string, timer?: number];
+export type IngT = [id: string, fr: string, en?: string, noteFr?: string, noteEn?: string];
+export type StepT = [fr: string, en: string, timer?: number];
 type Diff = Recipe["difficulty"];
 
-const R = (
+export const R = (
   slug: string, cuisine: string, course: Recipe["course"], servings: number, prep: number, cook: number, difficulty: Diff,
   title: [string, string], desc: [string, string], ings: IngT[], steps: StepT[], tip?: [string, string],
 ): Recipe => ({
@@ -19,10 +19,10 @@ const R = (
   ...(tip ? { tips: { fr: tip[0], en: tip[1] } } : {}),
 });
 
-const TASTE: [string, string] = ["selon goût", "to taste"];
-const salt: IngT = ["salt", ...TASTE];
-const pepper: IngT = ["black_pepper", ...TASTE];
-const oil = (fr: string, en: string): IngT => ["vegetable_oil", fr, en];
+export const TASTE: [string, string] = ["selon goût", "to taste"];
+export const salt: IngT = ["salt", ...TASTE];
+export const pepper: IngT = ["black_pepper", ...TASTE];
+export const oil = (fr: string, en: string): IngT => ["vegetable_oil", fr, en];
 
 export const WORLD_RECIPES: Recipe[] = [
   // ───────── ENTRÉES ─────────
