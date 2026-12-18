@@ -19,11 +19,13 @@ export default function App() {
   const [open, setOpen] = useState<Recipe | null>(null);
   const t = T[lang];
 
+  // Read the saved language after hydration so the server and client render the same HTML first.
   useEffect(() => {
     const l = localStorage.getItem("nahandro.lang");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (l === "fr" || l === "en") setLang(l);
   }, []);
-  useEffect(() => localStorage.setItem("nahandro.lang", lang), [lang]);
+  const chooseLang = (l: Lang) => { setLang(l); localStorage.setItem("nahandro.lang", l); };
 
   const list = useMemo(() => {
     const all = RECIPES.filter((r) => course === "all" || r.course === course);
@@ -44,7 +46,7 @@ export default function App() {
           </div>
           <div className="flex rounded-full bg-white/20 p-1 text-sm">
             {(["fr", "en"] as Lang[]).map((l) => (
-              <button key={l} onClick={() => setLang(l)} className={`rounded-full px-3 py-1 uppercase ${lang === l ? "bg-white text-emerald-800" : ""}`}>{l}</button>
+              <button key={l} onClick={() => chooseLang(l)} className={`rounded-full px-3 py-1 uppercase ${lang === l ? "bg-white text-emerald-800" : ""}`}>{l}</button>
             ))}
           </div>
         </div>
