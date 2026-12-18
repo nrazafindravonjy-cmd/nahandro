@@ -32,4 +32,4 @@ export const RecipeSchema = z.object({
   tips: Bi.optional(),
 });
 
-export type Recipe = z.infer<typeof RecipeSchema> & { slug: string; source: "curated" | "ai" };
+export type Recipe = z.infer<typeof RecipeSchema> & { slug: string };

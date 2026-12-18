@@ -8,41 +8,31 @@ type Lang = "fr" | "en";
 type Course = (typeof COURSES)[number];
 
 const T = {
-  fr: { tagline: "Cuisinez le monde avec les produits de Madagascar", recipes: "Recettes", generate: "Créer avec l'IA", all: "Tout", myIngredients: "Mes ingrédients", search: "Rechercher un ingrédient…", clear: "Effacer", match: "ingrédients disponibles", noRecipe: "Aucune recette ne correspond.", min: "min", servings: "pers.", ingredients: "Ingrédients", steps: "Étapes", tips: "Astuce", cook: "Mode cuisine", close: "Fermer", prev: "Précédent", next: "Suivant", step: "Étape", timer: "Minuteur", start: "Démarrer", stop: "Arrêter", done: "Terminé !", ask: "Que voulez-vous cuisiner ?", askPh: "ex. un dessert à la mangue sans four, un curry thaï au poisson…", useMine: "Utiliser mes ingrédients sélectionnés", course: "Type", any: "Peu importe", go: "Générer la recette", loading: "Le chef réfléchit… (jusqu'à une minute)", error: "La génération a échoué. Réessayez.", saved: "Mes recettes IA", ai: "IA", difficulty: { easy: "Facile", medium: "Moyen", hard: "Difficile" } },
-  en: { tagline: "Cook the world with Madagascar's ingredients", recipes: "Recipes", generate: "Create with AI", all: "All", myIngredients: "My ingredients", search: "Search an ingredient…", clear: "Clear", match: "ingredients on hand", noRecipe: "No recipe matches.", min: "min", servings: "servings", ingredients: "Ingredients", steps: "Steps", tips: "Tip", cook: "Cooking mode", close: "Close", prev: "Previous", next: "Next", step: "Step", timer: "Timer", start: "Start", stop: "Stop", done: "Done!", ask: "What would you like to cook?", askPh: "e.g. a no-oven mango dessert, a Thai fish curry…", useMine: "Use my selected ingredients", course: "Course", any: "Any", go: "Generate recipe", loading: "The chef is thinking… (up to a minute)", error: "Generation failed. Please try again.", saved: "My AI recipes", ai: "AI", difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" } },
+  fr: { tagline: "Cuisinez le monde avec les produits de Madagascar", recipes: "Recettes", all: "Tout", myIngredients: "Mes ingrédients", search: "Rechercher un ingrédient…", clear: "Effacer", match: "ingrédients disponibles", noRecipe: "Aucune recette ne correspond.", min: "min", servings: "pers.", ingredients: "Ingrédients", steps: "Étapes", tips: "Astuce ", cook: "Mode cuisine", close: "Fermer", prev: "Précédent", next: "Suivant", step: "Étape", timer: "Minuteur", start: "Démarrer", stop: "Arrêter", done: "Terminé !", difficulty: { easy: "Facile", medium: "Moyen", hard: "Difficile" } },
+  en: { tagline: "Cook the world with Madagascar's ingredients", recipes: "Recipes", all: "All", myIngredients: "My ingredients", search: "Search an ingredient…", clear: "Clear", match: "ingredients on hand", noRecipe: "No recipe matches.", min: "min", servings: "servings", ingredients: "Ingredients", steps: "Steps", tips: "Tip", cook: "Cooking mode", close: "Close", prev: "Previous", next: "Next", step: "Step", timer: "Timer", start: "Start", stop: "Stop", done: "Done!", difficulty: { easy: "Easy", medium: "Medium", hard: "Hard" } },
 };
 
 export default function App() {
   const [lang, setLang] = useState<Lang>("fr");
-  const [tab, setTab] = useState<"recipes" | "generate">("recipes");
   const [course, setCourse] = useState<Course | "all">("all");
   const [have, setHave] = useState<string[]>([]);
-  const [aiRecipes, setAiRecipes] = useState<Recipe[]>([]);
   const [open, setOpen] = useState<Recipe | null>(null);
   const t = T[lang];
 
   useEffect(() => {
-    const saved = localStorage.getItem("nahandro.ai");
-    if (saved) setAiRecipes(JSON.parse(saved));
     const l = localStorage.getItem("nahandro.lang");
     if (l === "fr" || l === "en") setLang(l);
   }, []);
   useEffect(() => localStorage.setItem("nahandro.lang", lang), [lang]);
 
-  const saveAi = (r: Recipe) => {
-    const next = [r, ...aiRecipes].slice(0, 30);
-    setAiRecipes(next);
-    localStorage.setItem("nahandro.ai", JSON.stringify(next));
-  };
-
   const list = useMemo(() => {
-    const all = [...aiRecipes, ...RECIPES].filter((r) => course === "all" || r.course === course);
+    const all = RECIPES.filter((r) => course === "all" || r.course === course);
     if (!have.length) return all.map((r) => ({ r, score: 0 }));
     return all
       .map((r) => ({ r, score: r.ingredients.filter((i) => have.includes(i.id)).length }))
       .filter((x) => x.score > 0)
       .sort((a, b) => b.score - a.score);
-  }, [aiRecipes, course, have]);
+  }, [course, have]);
 
   return (
     <div className="min-h-screen bg-amber-50 text-stone-800">
@@ -58,17 +48,11 @@ export default function App() {
             ))}
           </div>
         </div>
-        <nav className="mx-auto flex max-w-6xl gap-2 px-4">
-          {(["recipes", "generate"] as const).map((k) => (
-            <button key={k} onClick={() => setTab(k)} className={`rounded-t-lg px-4 py-2 font-medium ${tab === k ? "bg-amber-50 text-emerald-800" : "text-white/90 hover:bg-white/10"}`}>{k === "recipes" ? t.recipes : `✨ ${t.generate}`}</button>
-          ))}
-        </nav>
       </header>
 
       <main className="mx-auto grid max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[300px_1fr]">
         <IngredientPicker lang={lang} have={have} setHave={setHave} />
-        {tab === "recipes" ? (
-          <section>
+        <section>
             <div className="mb-4 flex flex-wrap gap-2">
               {(["all", ...COURSES] as const).map((c) => (
                 <button key={c} onClick={() => setCourse(c)} className={`rounded-full border px-3 py-1 text-sm ${course === c ? "border-emerald-700 bg-emerald-700 text-white" : "border-stone-300 bg-white hover:border-emerald-600"}`}>
@@ -83,7 +67,6 @@ export default function App() {
                     <div className="mb-2 flex items-center gap-2 text-xs">
                       <span className="rounded bg-emerald-100 px-2 py-0.5 text-emerald-800">{COURSE_LABELS[r.course][lang]}</span>
                       <span className="text-stone-500">{r.cuisine}</span>
-                      {r.source === "ai" && <span className="rounded bg-purple-100 px-2 py-0.5 text-purple-800">{t.ai}</span>}
                     </div>
                     <h3 className="text-lg font-semibold">{r.title[lang]}</h3>
                     <p className="mt-1 line-clamp-3 flex-1 text-sm text-stone-600">{r.description[lang]}</p>
@@ -97,10 +80,7 @@ export default function App() {
                 ))}
               </div>
             )}
-          </section>
-        ) : (
-          <Generator lang={lang} have={have} onDone={(r) => { saveAi(r); setOpen(r); }} saved={aiRecipes} onOpen={setOpen} />
-        )}
+        </section>
       </main>
       {open && <RecipeView recipe={open} lang={lang} have={have} onClose={() => setOpen(null)} />}
     </div>
@@ -135,53 +115,6 @@ function IngredientPicker({ lang, have, setHave }: { lang: Lang; have: string[];
         ))}
       </div>
     </aside>
-  );
-}
-
-function Generator({ lang, have, onDone, saved, onOpen }: { lang: Lang; have: string[]; onDone: (r: Recipe) => void; saved: Recipe[]; onOpen: (r: Recipe) => void }) {
-  const t = T[lang];
-  const [request, setRequest] = useState("");
-  const [course, setCourse] = useState<Course | "">("");
-  const [useMine, setUseMine] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false);
-
-  const run = async () => {
-    setLoading(true); setError(false);
-    try {
-      const res = await fetch("/api/generate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ request, course: course || undefined, have: useMine ? have : [] }) });
-      const data = await res.json();
-      if (!res.ok || !data.recipe) throw new Error(data.error);
-      onDone(data.recipe);
-    } catch { setError(true); } finally { setLoading(false); }
-  };
-
-  return (
-    <section className="space-y-6">
-      <div className="rounded-xl border border-stone-200 bg-white p-5">
-        <label className="mb-2 block font-semibold">{t.ask}</label>
-        <textarea value={request} onChange={(e) => setRequest(e.target.value)} placeholder={t.askPh} rows={3} maxLength={500} className="w-full rounded-lg border border-stone-300 p-3 text-sm outline-emerald-600" />
-        <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
-          <label className="flex items-center gap-2">{t.course}
-            <select value={course} onChange={(e) => setCourse(e.target.value as Course | "")} className="rounded border border-stone-300 px-2 py-1">
-              <option value="">{t.any}</option>
-              {COURSES.map((c) => <option key={c} value={c}>{COURSE_LABELS[c][lang]}</option>)}
-            </select>
-          </label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={useMine} onChange={(e) => setUseMine(e.target.checked)} disabled={!have.length} />{t.useMine} ({have.length})</label>
-        </div>
-        <button onClick={run} disabled={loading} className="mt-4 rounded-lg bg-emerald-700 px-5 py-2 font-medium text-white hover:bg-emerald-800 disabled:opacity-60">{loading ? t.loading : `✨ ${t.go}`}</button>
-        {error && <p className="mt-2 text-sm text-red-700">{t.error}</p>}
-      </div>
-      {saved.length > 0 && (
-        <div>
-          <h2 className="mb-2 font-semibold">{t.saved}</h2>
-          <ul className="space-y-2">
-            {saved.map((r) => <li key={r.slug}><button onClick={() => onOpen(r)} className="text-emerald-800 hover:underline">{r.title[lang]}</button> <span className="text-xs text-stone-500">· {COURSE_LABELS[r.course][lang]} · {r.cuisine}</span></li>)}
-          </ul>
-        </div>
-      )}
-    </section>
   );
 }
 
@@ -237,7 +170,7 @@ function RecipeView({ recipe: r, lang, have, onClose }: { recipe: Recipe; lang: 
               <ol className="list-decimal space-y-2 pl-5 text-sm">
                 {r.steps.map((st, k) => <li key={k}>{st[lang]}{st.timerMinutes ? <span className="text-stone-500"> ({st.timerMinutes} {t.min})</span> : null}</li>)}
               </ol>
-              {r.tips?.[lang] && <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm">💡 <strong>{t.tips} :</strong> {r.tips[lang]}</p>}
+              {r.tips?.[lang] && <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm">💡 <strong>{t.tips}:</strong> {r.tips[lang]}</p>}
             </div>
           </div>
         )}

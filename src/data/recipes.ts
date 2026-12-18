@@ -1,4 +1,5 @@
 import type { Recipe } from "@/lib/types";
+import { WORLD_RECIPES } from "./recipes-world";
 
 type Ing = Recipe["ingredients"][number];
 // i(id, qty, noteFr, noteEn). An empty noteFr means noteEn is the English quantity.
@@ -9,9 +10,9 @@ const i = (id: string, q: string, fr?: string, en?: string): Ing => {
 };
 const s = (fr: string, en: string, timerMinutes?: number) => ({ fr, en, ...(timerMinutes ? { timerMinutes } : {}) });
 
-export const RECIPES: Recipe[] = [
+const MALAGASY_CLASSICS: Recipe[] = [
   {
-    slug: "romazava", source: "curated", cuisine: "Malgache", course: "main", servings: 4, prepMinutes: 15, cookMinutes: 60, difficulty: "easy",
+    slug: "romazava", cuisine: "Malgache", course: "main", servings: 4, prepMinutes: 15, cookMinutes: 60, difficulty: "easy",
     title: { fr: "Romazava", en: "Romazava (beef & greens broth)" },
     description: { fr: "Le plat national : bouillon de zébu aux brèdes, dont la brède mafane qui picote la langue.", en: "Madagascar's national dish: zebu broth with leafy greens, including tingling paracress." },
     ingredients: [i("zebu_beef", "600 g", "en cubes", "cubed"), i("tomato", "3"), i("onion", "1"), i("garlic", "3 gousses", "", "3 cloves"), i("ginger", "1 morceau de 3 cm", "", "3 cm piece"), i("anamalao", "1 botte", "", "1 bunch"), i("anamamy", "1 botte", "", "1 bunch"), i("mustard_greens", "1 botte", "", "1 bunch"), i("vegetable_oil", "2 c. à soupe", "", "2 tbsp"), i("salt", "selon goût", "", "to taste"), i("water", "1,5 L"), i("rice", "400 g", "pour servir", "to serve")],
@@ -25,7 +26,7 @@ export const RECIPES: Recipe[] = [
     tips: { fr: "Accompagnez d'un rougail de tomate pimenté.", en: "Serve with a spicy tomato rougail." },
   },
   {
-    slug: "ravitoto-sy-henakisoa", source: "curated", cuisine: "Malgache", course: "main", servings: 4, prepMinutes: 20, cookMinutes: 90, difficulty: "medium",
+    slug: "ravitoto-sy-henakisoa", cuisine: "Malgache", course: "main", servings: 4, prepMinutes: 20, cookMinutes: 90, difficulty: "medium",
     title: { fr: "Ravitoto sy henakisoa", en: "Pounded cassava leaves with pork" },
     description: { fr: "Feuilles de manioc pilées mijotées longuement avec du porc et du lait de coco.", en: "Pounded cassava leaves slow-cooked with pork and coconut milk." },
     ingredients: [i("cassava_leaves", "500 g", "pilées", "pounded"), i("pork", "600 g", "poitrine en morceaux", "belly, cut up"), i("garlic", "5 gousses", "", "5 cloves"), i("onion", "1"), i("coconut_milk", "400 ml"), i("salt", "selon goût", "", "to taste"), i("water", "1 L"), i("rice", "400 g", "pour servir", "to serve")],
@@ -37,7 +38,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "akoho-sy-voanio", source: "curated", cuisine: "Malgache", course: "main", servings: 4, prepMinutes: 15, cookMinutes: 45, difficulty: "easy",
+    slug: "akoho-sy-voanio", cuisine: "Malgache", course: "main", servings: 4, prepMinutes: 15, cookMinutes: 45, difficulty: "easy",
     title: { fr: "Akoho sy voanio", en: "Chicken in coconut sauce" },
     description: { fr: "Poulet mijoté au lait de coco, gingembre et curcuma, spécialité des côtes.", en: "Chicken simmered in coconut milk with ginger and turmeric, a coastal classic." },
     ingredients: [i("chicken", "1 (1,2 kg)", "en morceaux", "cut into pieces"), i("coconut_milk", "400 ml"), i("tomato", "2"), i("onion", "1"), i("garlic", "3 gousses", "", "3 cloves"), i("ginger", "2 cm"), i("turmeric", "1 c. à café", "", "1 tsp"), i("vegetable_oil", "2 c. à soupe", "", "2 tbsp"), i("salt", "selon goût", "", "to taste")],
@@ -48,7 +49,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "salade-papaye-verte", source: "curated", cuisine: "Thaïlandaise", course: "starter", servings: 4, prepMinutes: 20, cookMinutes: 0, difficulty: "easy",
+    slug: "salade-papaye-verte", cuisine: "Thaïlandaise", course: "starter", servings: 4, prepMinutes: 20, cookMinutes: 0, difficulty: "easy",
     title: { fr: "Salade de papaye verte", en: "Green papaya salad" },
     description: { fr: "Inspirée du som tam thaï : croquante, acidulée et pimentée.", en: "Inspired by Thai som tam: crunchy, tangy and spicy." },
     ingredients: [i("green_papaya", "1 petite", "", "1 small"), i("carrot", "1"), i("tomato", "2"), i("green_beans", "100 g"), i("dried_shrimp", "2 c. à soupe", "", "2 tbsp"), i("peanuts", "50 g", "grillées", "roasted"), i("garlic", "2 gousses", "", "2 cloves"), i("chili", "1 à 2", "", "1 to 2"), i("lime", "2"), i("sugar", "1 c. à soupe", "", "1 tbsp"), i("soy_sauce", "1 c. à soupe", "", "1 tbsp")],
@@ -60,7 +61,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "achards-legumes", source: "curated", cuisine: "Malgache / Indienne", course: "side", servings: 6, prepMinutes: 25, cookMinutes: 5, difficulty: "easy",
+    slug: "achards-legumes", cuisine: "Malgache / Indienne", course: "side", servings: 6, prepMinutes: 25, cookMinutes: 5, difficulty: "easy",
     title: { fr: "Lasary (achards de légumes)", en: "Lasary (vegetable pickle)" },
     description: { fr: "Légumes croquants au curcuma et vinaigre, l'accompagnement incontournable du riz.", en: "Crunchy turmeric-vinegar vegetables, the essential side for rice." },
     ingredients: [i("carrot", "3"), i("cabbage", "1/4"), i("green_beans", "150 g"), i("onion", "1"), i("garlic", "3 gousses", "", "3 cloves"), i("ginger", "2 cm"), i("turmeric", "1 c. à café", "", "1 tsp"), i("chili", "1"), i("vinegar", "4 c. à soupe", "", "4 tbsp"), i("vegetable_oil", "4 c. à soupe", "", "4 tbsp"), i("salt", "1 c. à café", "", "1 tsp")],
@@ -72,7 +73,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "mofo-gasy", source: "curated", cuisine: "Malgache", course: "breakfast", servings: 6, prepMinutes: 15, cookMinutes: 20, difficulty: "medium",
+    slug: "mofo-gasy", cuisine: "Malgache", course: "breakfast", servings: 6, prepMinutes: 15, cookMinutes: 20, difficulty: "medium",
     title: { fr: "Mofo gasy", en: "Mofo gasy (rice pancakes)" },
     description: { fr: "Petits pains de riz sucrés au lait de coco, cuits dans un moule à alvéoles.", en: "Sweet rice-flour cakes with coconut milk, cooked in a dimpled pan." },
     ingredients: [i("rice_flour", "250 g"), i("coconut_milk", "200 ml"), i("water", "150 ml"), i("sugar", "80 g"), i("yeast", "1 c. à café", "", "1 tsp"), i("vegetable_oil", "pour le moule", "", "for the pan")],
@@ -84,7 +85,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "koba-akondro", source: "curated", cuisine: "Malgache", course: "dessert", servings: 6, prepMinutes: 30, cookMinutes: 120, difficulty: "medium",
+    slug: "koba-akondro", cuisine: "Malgache", course: "dessert", servings: 6, prepMinutes: 30, cookMinutes: 120, difficulty: "medium",
     title: { fr: "Koba akondro", en: "Koba akondro (banana-peanut cake)" },
     description: { fr: "Gâteau de banane, farine de riz et arachides, cuit en feuilles de bananier.", en: "Banana, rice flour and peanut cake, steamed in banana leaves." },
     ingredients: [i("banana", "6 bien mûres", "", "6 very ripe"), i("rice_flour", "300 g"), i("peanuts", "200 g", "grillées et concassées", "roasted, crushed"), i("sugar", "100 g"), i("vanilla", "1 gousse", "", "1 pod"), i("water", "selon besoin", "", "as needed")],
@@ -96,7 +97,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "samosas-boeuf", source: "curated", cuisine: "Indienne / Malgache", course: "snack", servings: 20, prepMinutes: 40, cookMinutes: 20, difficulty: "medium",
+    slug: "samosas-boeuf", cuisine: "Indienne / Malgache", course: "snack", servings: 20, prepMinutes: 40, cookMinutes: 20, difficulty: "medium",
     title: { fr: "Sambos au zébu", en: "Zebu beef samosas" },
     description: { fr: "Les fameux sambos des gargotes, croustillants et épicés.", en: "The famous crispy, spiced street-food samosas." },
     ingredients: [i("wheat_flour", "250 g"), i("water", "120 ml"), i("zebu_beef", "300 g", "haché", "minced"), i("onion", "2"), i("garlic", "2 gousses", "", "2 cloves"), i("ginger", "2 cm"), i("curry", "1 c. à café", "", "1 tsp"), i("cilantro", "1 petite botte", "", "1 small bunch"), i("salt", "selon goût", "", "to taste"), i("vegetable_oil", "pour friture", "", "for frying")],
@@ -108,7 +109,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "tacos-poisson", source: "curated", cuisine: "Mexicaine", course: "main", servings: 4, prepMinutes: 25, cookMinutes: 10, difficulty: "easy",
+    slug: "tacos-poisson", cuisine: "Mexicaine", course: "main", servings: 4, prepMinutes: 25, cookMinutes: 10, difficulty: "easy",
     title: { fr: "Tacos de poisson, salsa mangue", en: "Fish tacos with mango salsa" },
     description: { fr: "Galettes de maïs maison, poisson grillé et salsa mangue-avocat.", en: "Homemade corn tortillas, grilled fish and mango-avocado salsa." },
     ingredients: [i("corn", "250 g de farine de maïs", "", "250 g corn flour"), i("water", "200 ml"), i("fish", "500 g"), i("mango", "1"), i("avocado", "1"), i("onion", "1/2", "rouge", "red"), i("lime", "2"), i("chili", "1"), i("cilantro", "1 botte", "", "1 bunch"), i("cumin", "1 c. à café", "", "1 tsp"), i("salt", "selon goût", "", "to taste"), i("vegetable_oil", "1 c. à soupe", "", "1 tbsp")],
@@ -121,7 +122,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "dal-lentilles-coco", source: "curated", cuisine: "Indienne", course: "main", servings: 4, prepMinutes: 10, cookMinutes: 30, difficulty: "easy",
+    slug: "dal-lentilles-coco", cuisine: "Indienne", course: "main", servings: 4, prepMinutes: 10, cookMinutes: 30, difficulty: "easy",
     title: { fr: "Dal de lentilles au coco", en: "Coconut lentil dal" },
     description: { fr: "Lentilles fondantes au curcuma, gingembre et lait de coco.", en: "Creamy lentils with turmeric, ginger and coconut milk." },
     ingredients: [i("lentils", "250 g"), i("coconut_milk", "200 ml"), i("tomato", "2"), i("onion", "1"), i("garlic", "3 gousses", "", "3 cloves"), i("ginger", "2 cm"), i("turmeric", "1 c. à café", "", "1 tsp"), i("cumin", "1 c. à café", "", "1 tsp"), i("vegetable_oil", "2 c. à soupe", "", "2 tbsp"), i("water", "800 ml"), i("salt", "selon goût", "", "to taste"), i("cilantro", "pour servir", "", "to serve")],
@@ -132,7 +133,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "crevettes-vanille", source: "curated", cuisine: "Française / Malgache", course: "main", servings: 4, prepMinutes: 10, cookMinutes: 15, difficulty: "easy",
+    slug: "crevettes-vanille", cuisine: "Française / Malgache", course: "main", servings: 4, prepMinutes: 10, cookMinutes: 15, difficulty: "easy",
     title: { fr: "Crevettes à la vanille", en: "Vanilla shrimp" },
     description: { fr: "Crevettes poêlées dans une crème à la vanille de Madagascar.", en: "Pan-fried shrimp in a Madagascar vanilla cream sauce." },
     ingredients: [i("shrimp", "600 g", "décortiquées", "peeled"), i("vanilla", "1 gousse", "", "1 pod"), i("cream", "200 ml"), i("butter", "30 g"), i("garlic", "2 gousses", "", "2 cloves"), i("lime", "1"), i("salt", "selon goût", "", "to taste"), i("black_pepper", "selon goût", "", "to taste"), i("rice", "300 g", "pour servir", "to serve")],
@@ -143,7 +144,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "jus-tamarin-gingembre", source: "curated", cuisine: "Malgache", course: "drink", servings: 4, prepMinutes: 10, cookMinutes: 10, difficulty: "easy",
+    slug: "jus-tamarin-gingembre", cuisine: "Malgache", course: "drink", servings: 4, prepMinutes: 10, cookMinutes: 10, difficulty: "easy",
     title: { fr: "Jus de tamarin au gingembre", en: "Tamarind ginger drink" },
     description: { fr: "Boisson rafraîchissante, acidulée et épicée.", en: "A refreshing tangy, spicy drink." },
     ingredients: [i("tamarind", "150 g"), i("ginger", "4 cm"), i("sugar", "100 g"), i("water", "1 L"), i("lime", "1")],
@@ -154,7 +155,7 @@ export const RECIPES: Recipe[] = [
     ],
   },
   {
-    slug: "bananes-flambees", source: "curated", cuisine: "Créole", course: "dessert", servings: 4, prepMinutes: 5, cookMinutes: 10, difficulty: "easy",
+    slug: "bananes-flambees", cuisine: "Créole", course: "dessert", servings: 4, prepMinutes: 5, cookMinutes: 10, difficulty: "easy",
     title: { fr: "Bananes flambées vanille-rhum", en: "Vanilla rum flambéed bananas" },
     description: { fr: "Bananes caramélisées, flambées au rhum et parfumées à la vanille.", en: "Caramelized bananas flambéed with rum and scented with vanilla." },
     ingredients: [i("banana", "4"), i("butter", "30 g"), i("sugar", "3 c. à soupe", "", "3 tbsp"), i("vanilla", "1/2 gousse", "", "1/2 pod"), i("rum", "4 c. à soupe", "", "4 tbsp"), i("lime", "1/2")],
@@ -165,3 +166,5 @@ export const RECIPES: Recipe[] = [
     ],
   },
 ];
+
+export const RECIPES: Recipe[] = [...MALAGASY_CLASSICS, ...WORLD_RECIPES];
