@@ -1,3 +1,4 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Link } from "expo-router";
 import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
@@ -93,30 +94,36 @@ export function BottomBar({ active }: { active: Tab }) {
   const insets = useSafeAreaInsets();
   const { lang, have, favorites } = useStore();
   const t = T[lang];
-  const items: { key: Tab; href: "/" | "/pantry" | "/favorites"; icon: string; label: string; badge?: number }[] = [
-    { key: "home", href: "/", icon: "🍽", label: t.recipes },
-    { key: "pantry", href: "/pantry", icon: "🧺", label: t.pantry, badge: have.length },
-    { key: "favorites", href: "/favorites", icon: "♥", label: t.favorites, badge: favorites.length },
+  const items: { key: Tab; href: "/" | "/pantry" | "/favorites"; icon: "home" | "basket" | "heart"; label: string; badge?: number }[] = [
+    { key: "home", href: "/", icon: "home", label: t.recipes },
+    { key: "pantry", href: "/pantry", icon: "basket", label: t.pantry, badge: have.length },
+    { key: "favorites", href: "/favorites", icon: "heart", label: t.favorites, badge: favorites.length },
   ];
   return (
-    <View style={[s.barWrap, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-      <View style={s.bar}>
-        {items.map((it) => (
+    <View style={[s.barWrap, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+      {items.map((it) => {
+        const on = active === it.key;
+        return (
           <Link key={it.key} href={it.href} replace asChild>
-            <Pressable accessibilityRole="tab" accessibilityLabel={it.label} accessibilityState={{ selected: active === it.key }} style={StyleSheet.flatten([s.barItem, active === it.key ? s.barItemActive : null])}>
-              <Text style={{ fontSize: 16, color: active === it.key ? C.forest : C.butter }}>{it.icon}</Text>
-              {active === it.key && <Text style={s.barLabel}>{it.label}</Text>}
-              {!!it.badge && active !== it.key && <View style={s.badge}><Text style={s.badgeText}>{it.badge}</Text></View>}
+            <Pressable accessibilityRole="tab" accessibilityLabel={it.label} accessibilityState={{ selected: on }} hitSlop={8} style={s.barItem}>
+              <Ionicons name={on ? it.icon : (`${it.icon}-outline` as const)} size={27} color={C.forest} />
+              {!!it.badge && <View style={s.badge}><Text style={s.badgeText}>{it.badge > 99 ? "99+" : it.badge}</Text></View>}
             </Pressable>
           </Link>
-        ))}
-      </View>
+        );
+      })}
     </View>
   );
 }
 
 export function Screen({ children }: { children: ReactNode }) {
-  return <View style={{ flex: 1, backgroundColor: C.cream }}>{children}</View>;
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, backgroundColor: C.cream }}>
+      {children}
+      <View pointerEvents="none" style={{ position: "absolute", top: 0, left: 0, right: 0, height: insets.top, backgroundColor: C.cream }} />
+    </View>
+  );
 }
 
 const s = StyleSheet.create({
@@ -139,11 +146,8 @@ const s = StyleSheet.create({
   featuredTitle: { fontFamily: F.display, fontSize: 22, color: C.ink, lineHeight: 26 },
   featuredDesc: { fontFamily: F.regular, fontSize: 13, color: C.muted, lineHeight: 18 },
   arrow: { position: "absolute", right: 0, bottom: 0, width: 64, height: 50, backgroundColor: C.forest, borderTopLeftRadius: R.md, borderBottomRightRadius: R.lg, alignItems: "center", justifyContent: "center" },
-  barWrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 8 },
-  bar: { flexDirection: "row", justifyContent: "space-between", backgroundColor: C.forest, borderRadius: R.pill, padding: 6 },
-  barItem: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill },
-  barItemActive: { backgroundColor: C.sun },
-  barLabel: { fontFamily: F.bold, color: C.forest, fontSize: 14 },
-  badge: { position: "absolute", top: 4, right: 6, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.sun, alignItems: "center", justifyContent: "center", paddingHorizontal: 4 },
+  barWrap: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", justifyContent: "space-around", backgroundColor: C.white, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingTop: 10 },
+  barItem: { width: 64, height: 40, alignItems: "center", justifyContent: "center" },
+  badge: { position: "absolute", top: 0, right: 10, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.sun, alignItems: "center", justifyContent: "center", paddingHorizontal: 4, borderWidth: 2, borderColor: C.white },
   badgeText: { fontFamily: F.bold, fontSize: 10, color: C.forest },
 });

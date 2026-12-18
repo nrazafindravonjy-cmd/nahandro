@@ -1,4 +1,4 @@
-// Yellow & green palette, Gloock (display serif) + Hanken Grotesk (text).
+// Yellow & green palette, Hanken Grotesk ExtraBold (display) + Hanken Grotesk (text).
 export const C = {
   cream: "#F7F3DC",
   butter: "#F1E6A6",
@@ -12,7 +12,7 @@ export const C = {
   line: "#E4DDB8",
 };
 export const F = {
-  display: "Gloock_400Regular",
+  display: "HankenGrotesk_800ExtraBold",
   regular: "HankenGrotesk_400Regular",
   medium: "HankenGrotesk_500Medium",
   semibold: "HankenGrotesk_600SemiBold",

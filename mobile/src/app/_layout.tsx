@@ -1,5 +1,4 @@
-import { Gloock_400Regular } from "@expo-google-fonts/gloock";
-import { HankenGrotesk_400Regular, HankenGrotesk_500Medium, HankenGrotesk_600SemiBold, HankenGrotesk_700Bold } from "@expo-google-fonts/hanken-grotesk";
+import { HankenGrotesk_400Regular, HankenGrotesk_500Medium, HankenGrotesk_600SemiBold, HankenGrotesk_700Bold, HankenGrotesk_800ExtraBold } from "@expo-google-fonts/hanken-grotesk";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -9,7 +8,7 @@ import { StoreProvider } from "../store";
 import { C } from "../theme";
 
 export default function Layout() {
-  const [loaded] = useFonts({ Gloock_400Regular, HankenGrotesk_400Regular, HankenGrotesk_500Medium, HankenGrotesk_600SemiBold, HankenGrotesk_700Bold });
+  const [loaded] = useFonts({ HankenGrotesk_400Regular, HankenGrotesk_500Medium, HankenGrotesk_600SemiBold, HankenGrotesk_700Bold, HankenGrotesk_800ExtraBold });
   if (!loaded) return <View style={{ flex: 1, backgroundColor: C.cream }} />;
   return (
     <SafeAreaProvider>
