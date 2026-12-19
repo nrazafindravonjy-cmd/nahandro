@@ -3,7 +3,7 @@ import { Link, router } from "expo-router";
 import { memo, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { COURSE_LABELS, type Recipe } from "../data";
+import { COURSE_LABELS, cuisineLabel, type Recipe } from "../data";
 import { useLang, useStore } from "../store";
 import { C, F, R } from "../theme";
 import { T } from "../i18n";
@@ -67,7 +67,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe, score, style }: { r
     <Link href={{ pathname: "/recipe/[slug]", params: { slug: recipe.slug } }} asChild>
       <Pressable style={StyleSheet.flatten([s.card, style])}>
         <Plate recipe={recipe} size={84} />
-        <Text style={s.cardCourse} numberOfLines={1}>{COURSE_LABELS[recipe.course][lang]} · {recipe.cuisine}</Text>
+        <Text style={s.cardCourse} numberOfLines={1}>{COURSE_LABELS[recipe.course][lang]} · {cuisineLabel(recipe.cuisine, lang)}</Text>
         <Text style={s.cardTitle} numberOfLines={2}>{recipe.title[lang]}</Text>
         <View style={s.cardMeta}>
           <Text style={s.meta} numberOfLines={1}>⏱ {formatMinutes(totalMinutes(recipe))}</Text>

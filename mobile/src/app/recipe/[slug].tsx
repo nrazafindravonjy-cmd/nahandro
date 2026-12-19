@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Meta, NotFound, Plate, Screen, useBarHeight } from "../../components/ui";
 import { useMemo } from "react";
-import { COURSE_LABELS, formatAr, INGREDIENT_MAP, RECIPE_MAP, recipeCost } from "../../data";
+import { COURSE_LABELS, cuisineLabel, formatAr, INGREDIENT_MAP, RECIPE_MAP, recipeCost } from "../../data";
 import { T } from "../../i18n";
 import { hasIng, useStore } from "../../store";
 import { C, F, R } from "../../theme";
@@ -37,7 +37,7 @@ export default function RecipeScreen() {
         </View>
 
         <View style={st.body}>
-          <Text style={st.course}>{COURSE_LABELS[recipe.course][lang]} · {recipe.cuisine}</Text>
+          <Text style={st.course}>{COURSE_LABELS[recipe.course][lang]} · {cuisineLabel(recipe.cuisine, lang)}</Text>
           <Text style={st.title}>{recipe.title[lang]}</Text>
           <Meta recipe={recipe} />
           <Text style={st.desc}>{recipe.description[lang]}</Text>

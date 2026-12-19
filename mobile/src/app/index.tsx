@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, FeaturedCard, LangToggle, RecipeCard, Screen } from "../components/ui";
-import { COURSES, COURSE_LABELS, RECIPES, type Course } from "../data";
+import { COURSES, COURSE_LABELS, cuisineLabel, RECIPES, type Course } from "../data";
 import { T } from "../i18n";
 import { hasIng, useStore } from "../store";
 import { C, F, R } from "../theme";
@@ -27,7 +27,7 @@ export default function Home() {
   const list = useMemo(() => {
     const q = normalize(query);
     return RECIPES.filter((r) => (course === "all" || r.course === course) &&
-      (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine}`).includes(q)))
+      (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine} ${cuisineLabel(r.cuisine, "en")}`).includes(q)))
       .map((r) => ({ r, score: r.ingredients.filter((i) => hasIng(haveSet, i.id)).length }))
       .sort((a, b) => (haveSet.size ? b.score - a.score : 0));
   }, [query, course, haveSet]);

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { formatMinutes, totalMinutes } from "@/data/time";
 import { CATEGORY_LABELS, INGREDIENTS, INGREDIENT_MAP, type Category } from "@/data/ingredients";
 import { RECIPES } from "@/data/recipes";
+import { cuisineLabel } from "@/data/cuisine";
 import { COURSES, COURSE_LABELS, type Recipe } from "@/lib/types";
 
 type Lang = "fr" | "en";
@@ -89,7 +90,7 @@ export default function App() {
                   <button key={r.slug} onClick={() => setOpen(r)} className="flex flex-col rounded-xl border border-stone-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                     <div className="mb-2 flex items-center gap-2 text-xs">
                       <span className="rounded bg-emerald-100 px-2 py-0.5 text-emerald-800">{COURSE_LABELS[r.course][lang]}</span>
-                      <span className="text-stone-500">{r.cuisine}</span>
+                      <span className="text-stone-500">{cuisineLabel(r.cuisine, lang)}</span>
                     </div>
                     <h3 className="text-lg font-semibold">{r.title[lang]}</h3>
                     <p className="mt-1 line-clamp-3 flex-1 text-sm text-stone-600">{r.description[lang]}</p>
@@ -151,7 +152,7 @@ function RecipeView({ recipe: r, lang, have, onClose }: { recipe: Recipe; lang: 
       <article className="my-8 w-full max-w-3xl rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm text-emerald-700">{COURSE_LABELS[r.course][lang]} · {r.cuisine}</p>
+            <p className="text-sm text-emerald-700">{COURSE_LABELS[r.course][lang]} · {cuisineLabel(r.cuisine, lang)}</p>
             <h2 className="text-2xl font-bold">{r.title[lang]}</h2>
           </div>
           <button onClick={onClose} aria-label={t.close} className="text-2xl text-stone-400 hover:text-stone-700">×</button>

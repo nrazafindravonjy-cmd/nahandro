@@ -14,7 +14,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
     return () => clearTimeout(t);
   }, [fade, rise, onDone]);
   return (
-    <Animated.View style={[StyleSheet.absoluteFill, s.root, { opacity: fade }]} pointerEvents="none">
+    <Animated.View style={[StyleSheet.absoluteFill, s.root, { opacity: fade }]} pointerEvents="auto">
       {/* Same image and size as the native splash so the hand-off is seamless. */}
       <Image source={require("../../assets/android-icon-foreground.png")} style={s.leaf} />
       <View style={s.nameWrap}>

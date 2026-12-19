@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, Plate, Screen, useBarHeight } from "../components/ui";
-import { formatAr, INGREDIENT_MAP, minimumBudget, planBudget, RECIPES, type PriceUnit } from "../data";
+import { cuisineLabel, formatAr, INGREDIENT_MAP, minimumBudget, planBudget, RECIPES, type PriceUnit } from "../data";
 import { T, type Lang } from "../i18n";
 import { hasIng, useStore } from "../store";
 import { C, F, R } from "../theme";
@@ -111,7 +111,7 @@ export default function Budget() {
                   <Plate recipe={recipe} size={48} />
                   <View style={{ flex: 1 }}>
                     <Text style={st.mealTitle} numberOfLines={2}>{recipe.title[lang]}</Text>
-                    <Text style={st.mealSub}>{recipe.cuisine}</Text>
+                    <Text style={st.mealSub} numberOfLines={1}>{cuisineLabel(recipe.cuisine, lang)}</Text>
                   </View>
                   <Text style={st.mealCost}>{formatAr(cost)}</Text>
                 </Pressable>
@@ -123,8 +123,8 @@ export default function Budget() {
               {plan.items.map((i) => (
                 <View key={i.id} style={st.item}>
                   <Text style={st.itemEmoji}>{ingredientEmoji(i.id)}</Text>
-                  <Text style={st.itemName}>{INGREDIENT_MAP.get(i.id)?.[lang] ?? i.id}</Text>
-                  <Text style={st.itemQty}>{formatQty(i.qty, i.per, lang)}</Text>
+                  <Text style={st.itemName} numberOfLines={2}>{INGREDIENT_MAP.get(i.id)?.[lang] ?? i.id}</Text>
+                  <Text style={st.itemQty} numberOfLines={1}>{formatQty(i.qty, i.per, lang)}</Text>
                   <Text style={st.itemCost}>{formatAr(i.cost)}</Text>
                 </View>
               ))}
@@ -172,12 +172,12 @@ const st = StyleSheet.create({
   mealNum: { fontFamily: F.bold, fontSize: 14, color: C.muted, width: 18, textAlign: "center" },
   mealTitle: { fontFamily: F.bold, fontSize: 15, color: C.ink, lineHeight: 20 },
   mealSub: { fontFamily: F.regular, fontSize: 13, color: C.muted, marginTop: 2 },
-  mealCost: { fontFamily: F.bold, fontSize: 14, color: C.forest, textAlign: "right" },
+  mealCost: { flexShrink: 0, fontFamily: F.bold, fontSize: 14, color: C.forest, textAlign: "right" },
   list: { backgroundColor: C.white, borderRadius: R.lg, borderWidth: 1, borderColor: C.line, marginHorizontal: 20, paddingHorizontal: 14 },
   item: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 11, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
   itemEmoji: { fontSize: 20, width: 26, textAlign: "center" },
-  itemName: { flex: 1, minWidth: 90, fontFamily: F.semibold, fontSize: 15, color: C.ink },
-  itemQty: { fontFamily: F.regular, fontSize: 14, color: C.muted, textAlign: "right" },
-  itemCost: { fontFamily: F.bold, fontSize: 14, color: C.forest, minWidth: 74, textAlign: "right" },
+  itemName: { flex: 1, minWidth: 70, fontFamily: F.semibold, fontSize: 15, color: C.ink },
+  itemQty: { flexShrink: 0, fontFamily: F.regular, fontSize: 14, color: C.muted, textAlign: "right" },
+  itemCost: { flexShrink: 0, fontFamily: F.bold, fontSize: 14, color: C.forest, minWidth: 70, textAlign: "right" },
   note: { fontFamily: F.regular, fontSize: 12, color: C.muted, lineHeight: 17, paddingHorizontal: 20, marginTop: 10 },
 });
