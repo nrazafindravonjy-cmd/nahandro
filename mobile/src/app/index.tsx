@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, FeaturedCard, LangToggle, RecipeCard, Screen } from "../components/ui";
 import { COURSES, COURSE_LABELS, RECIPES, type Course } from "../data";
@@ -17,6 +17,7 @@ function featuredToday() {
 
 export default function Home() {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const { lang, have } = useStore();
   const t = T[lang];
   const [query, setQuery] = useState("");
@@ -34,11 +35,11 @@ export default function Home() {
   const header = (
     <View>
       <View style={[st.top, { paddingTop: insets.top + 12 }]}>
-        <View>
-          <Text style={st.logo}>Nahandro</Text>
-          <Text style={st.hello}>{t.hello}</Text>
+        <Text style={st.logo}>Nahandro</Text>
+        <View style={st.helloRow}>
+          <Text style={[st.hello, { flex: 1 }]}>{t.hello}</Text>
+          <LangToggle />
         </View>
-        <LangToggle />
       </View>
       <View style={st.searchWrap}>
         <Text style={{ fontSize: 16 }}>🔎</Text>
@@ -52,8 +53,8 @@ export default function Home() {
       {!query && course === "all" && (
         <>
           <Text style={st.section}>{t.featured}</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 16, paddingHorizontal: 20 }}>
-            {featured.map((r) => <FeaturedCard key={r.slug} recipe={r} />)}
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={width - 24} decelerationRate="fast" contentContainerStyle={{ gap: 16, paddingHorizontal: 20 }}>
+            {featured.map((r) => <FeaturedCard key={r.slug} recipe={r} width={width - 40} />)}
           </ScrollView>
         </>
       )}
@@ -85,7 +86,8 @@ export default function Home() {
 }
 
 const st = StyleSheet.create({
-  top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 20, paddingBottom: 16 },
+  top: { paddingHorizontal: 20, paddingBottom: 16 },
+  helloRow: { flexDirection: "row", alignItems: "center", gap: 12 },
   logo: { fontFamily: F.display, fontSize: 32, color: C.forest },
   hello: { fontFamily: F.regular, fontSize: 14, color: C.muted, marginTop: 2 },
   searchWrap: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 20, paddingHorizontal: 16, backgroundColor: C.white, borderRadius: R.pill, borderWidth: 1, borderColor: C.line },

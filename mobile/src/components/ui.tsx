@@ -69,7 +69,10 @@ export function RecipeCard({ recipe, score, style }: { recipe: Recipe; score?: n
         <Plate recipe={recipe} size={84} />
         <Text style={s.cardCourse} numberOfLines={1}>{COURSE_LABELS[recipe.course][lang]} · {recipe.cuisine}</Text>
         <Text style={s.cardTitle} numberOfLines={2}>{recipe.title[lang]}</Text>
-        <Meta recipe={recipe} />
+        <View style={s.cardMeta}>
+          <Text style={s.meta} numberOfLines={1}>⏱ {formatMinutes(totalMinutes(recipe))}</Text>
+          <Text style={s.meta} numberOfLines={1}>{T[lang].difficulty[recipe.difficulty]}</Text>
+        </View>
         {score !== undefined && score > 0 && (
           <Text style={[s.score, score < recipe.ingredients.length && { color: C.muted }]}>
             {score === recipe.ingredients.length ? T[lang].allHave : `${T[lang].missing} ${recipe.ingredients.length - score}`}
@@ -80,24 +83,26 @@ export function RecipeCard({ recipe, score, style }: { recipe: Recipe; score?: n
   );
 }
 
-export function FeaturedCard({ recipe }: { recipe: Recipe }) {
+export function FeaturedCard({ recipe, width }: { recipe: Recipe; width: number }) {
   const { lang } = useStore();
   return (
     <Link href={{ pathname: "/recipe/[slug]", params: { slug: recipe.slug } }} asChild>
-      <Pressable style={s.featured}>
+      <Pressable style={StyleSheet.flatten([s.featured, { width }])}>
         <View style={s.featuredPlate}><Plate recipe={recipe} size={150} /></View>
         <View style={s.featuredBody}>
-          <Text style={s.featuredTitle} numberOfLines={2}>{recipe.title[lang]}</Text>
-          <Text style={s.featuredDesc} numberOfLines={2}>{recipe.description[lang]}</Text>
+          <Text style={[s.featuredTitle, { textAlign: "center" }]} numberOfLines={2}>{recipe.title[lang]}</Text>
+          <Text style={[s.featuredDesc, { textAlign: "center" }]} numberOfLines={2}>{recipe.description[lang]}</Text>
         </View>
-        <View style={s.arrow}><Text style={{ color: C.white, fontSize: 20 }}>→</Text></View>
+        <View style={s.featuredBtn}><Text style={s.featuredBtnText}>{T[lang].see}</Text></View>
       </Pressable>
     </Link>
   );
 }
 
 type Tab = "home" | "pantry" | "favorites";
-export function BottomBar({ active }: { active: Tab }) {
+export const useBarHeight = () => 50 + Math.max(useSafeAreaInsets().bottom, 8);
+
+export function BottomBar({ active }: { active?: Tab }) {
   const insets = useSafeAreaInsets();
   const { lang, have, favorites } = useStore();
   const t = T[lang];
@@ -143,17 +148,19 @@ const s = StyleSheet.create({
   lang: { flexDirection: "row", backgroundColor: C.butter, borderRadius: R.pill, padding: 3 },
   langBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.pill },
   langText: { fontFamily: F.bold, fontSize: 12, color: C.forest },
-  meta: { fontFamily: F.medium, fontSize: 12 },
+  meta: { fontFamily: F.medium, fontSize: 12, color: C.muted },
   card: { backgroundColor: C.white, borderRadius: R.md, padding: 14, gap: 6, borderWidth: 1, borderColor: C.line },
   cardCourse: { fontFamily: F.medium, fontSize: 11, color: C.leaf, marginTop: 6 },
-  cardTitle: { fontFamily: F.display, fontSize: 17, color: C.ink, lineHeight: 21 },
-  score: { fontFamily: F.bold, fontSize: 12, color: C.leaf },
-  featured: { width: 230, marginTop: 70, backgroundColor: C.white, borderRadius: R.lg, paddingTop: 92, paddingHorizontal: 18, paddingBottom: 60, borderWidth: 1, borderColor: C.line },
+  cardTitle: { fontFamily: F.display, fontSize: 17, color: C.ink, lineHeight: 21, height: 42 },
+  cardMeta: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
+  score: { fontFamily: F.bold, fontSize: 12, color: C.leaf, marginTop: "auto" },
+  featured: { width: 230, marginTop: 70, backgroundColor: C.white, borderRadius: R.lg, paddingTop: 92, paddingHorizontal: 18, paddingBottom: 18, borderWidth: 1, borderColor: C.line },
   featuredPlate: { position: "absolute", top: -70, alignSelf: "center" },
-  featuredBody: { gap: 6, minHeight: 94 },
+  featuredBody: { gap: 6, minHeight: 94, alignItems: "center" },
+  featuredBtn: { marginTop: 14, height: 48, borderRadius: R.pill, backgroundColor: C.forest, alignItems: "center", justifyContent: "center" },
+  featuredBtnText: { fontFamily: F.bold, fontSize: 15, color: C.white },
   featuredTitle: { fontFamily: F.display, fontSize: 22, color: C.ink, lineHeight: 26 },
   featuredDesc: { fontFamily: F.regular, fontSize: 13, color: C.muted, lineHeight: 18 },
-  arrow: { position: "absolute", right: 0, bottom: 0, width: 64, height: 50, backgroundColor: C.forest, borderTopLeftRadius: R.md, borderBottomRightRadius: R.lg, alignItems: "center", justifyContent: "center" },
   barWrap: { position: "absolute", left: 0, right: 0, bottom: 0, flexDirection: "row", justifyContent: "space-around", backgroundColor: C.white, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingTop: 10 },
   barItem: { width: 64, height: 40, alignItems: "center", justifyContent: "center" },
   badge: { position: "absolute", top: 0, right: 10, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.sun, alignItems: "center", justifyContent: "center", paddingHorizontal: 4, borderWidth: 2, borderColor: C.white },

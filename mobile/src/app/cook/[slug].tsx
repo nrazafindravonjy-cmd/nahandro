@@ -7,12 +7,14 @@ import { RECIPES } from "../../data";
 import { T, type Lang } from "../../i18n";
 import { useStore } from "../../store";
 import { C, F, R } from "../../theme";
+import { BottomBar, useBarHeight } from "../../components/ui";
 
 export default function CookScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const recipe = RECIPES.find((r) => r.slug === slug);
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
+  const barH = useBarHeight();
   const { lang } = useStore();
   const t = T[lang];
   const [step, setStep] = useState(0);
@@ -23,7 +25,7 @@ export default function CookScreen() {
   const close = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
   return (
-    <View style={[st.root, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]}>
+    <View style={[st.root, { paddingTop: insets.top + 12, paddingBottom: barH + 14 }]}>
       <View style={st.top}>
         <Text style={st.title} numberOfLines={2}>{recipe.title[lang]}</Text>
         <Pressable onPress={close} style={st.close} accessibilityLabel="Close"><Text style={{ fontSize: 20, color: C.forest }}>×</Text></Pressable>
@@ -49,6 +51,7 @@ export default function CookScreen() {
           <Text style={[st.btnText, { color: C.forest }]}>{last ? t.done : `${t.next} →`}</Text>
         </Pressable>
       </View>
+      <BottomBar />
     </View>
   );
 }

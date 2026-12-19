@@ -2,7 +2,7 @@ export type Lang = "fr" | "en";
 export const T = {
   fr: {
     hello: "Qu'est-ce qu'on cuisine aujourd'hui ?", search: "Rechercher une recette…", all: "Tout",
-    featured: "À la une", recipes: "Recettes", count: "recettes", more: "Voir plus",
+    featured: "À la une", see: "Voir la recette", recipes: "Recettes", count: "recettes", more: "Voir plus",
     min: "min", servings: "pers.", ingredients: "Ingrédients", steps: "Étapes", tip: "Astuce",
     cook: "Commencer à cuisiner", step: "Étape", next: "Suivant", prev: "Précédent", done: "Bon appétit !",
     start: "Démarrer", pause: "Pause", reset: "Reprendre", timeUp: "Temps écoulé",
@@ -13,7 +13,7 @@ export const T = {
   },
   en: {
     hello: "What are we cooking today?", search: "Search a recipe…", all: "All",
-    featured: "Featured", recipes: "Recipes", count: "recipes", more: "Show more",
+    featured: "Featured", see: "View recipe", recipes: "Recipes", count: "recipes", more: "Show more",
     min: "min", servings: "servings", ingredients: "Ingredients", steps: "Steps", tip: "Tip",
     cook: "Start cooking", step: "Step", next: "Next", prev: "Back", done: "Enjoy your meal!",
     start: "Start", pause: "Pause", reset: "Restart", timeUp: "Time's up",

@@ -1,7 +1,7 @@
 import { Link, router, useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Meta, Plate, Screen } from "../../components/ui";
+import { BottomBar, Meta, Plate, Screen, useBarHeight } from "../../components/ui";
 import { COURSE_LABELS, INGREDIENT_MAP, RECIPES } from "../../data";
 import { T } from "../../i18n";
 import { hasIng, useStore } from "../../store";
@@ -12,6 +12,7 @@ export default function RecipeScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const recipe = RECIPES.find((r) => r.slug === slug);
   const insets = useSafeAreaInsets();
+  const barH = useBarHeight();
   const { lang, have, favorites, toggleFavorite } = useStore();
   const t = T[lang];
   if (!recipe) return <Screen><Text style={{ margin: 40 }}>404</Text></Screen>;
@@ -20,7 +21,7 @@ export default function RecipeScreen() {
 
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ paddingBottom: 130 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: barH + 90 }}>
         <View style={[st.hero, { paddingTop: insets.top + 8 }]}>
           <View style={st.topRow}>
             <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} style={st.round} accessibilityLabel="Back">
@@ -76,7 +77,7 @@ export default function RecipeScreen() {
         </View>
       </ScrollView>
 
-      <View style={[st.ctaWrap, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+      <View style={[st.ctaWrap, { bottom: barH }]}>
         <Link href={{ pathname: "/cook/[slug]", params: { slug: recipe.slug } }} asChild>
           <Pressable style={st.cta}>
             <Text style={st.ctaText}>👩‍🍳  {t.cook}</Text>
@@ -84,6 +85,7 @@ export default function RecipeScreen() {
           </Pressable>
         </Link>
       </View>
+      <BottomBar />
     </Screen>
   );
 }
@@ -111,7 +113,7 @@ const st = StyleSheet.create({
   stepText: { flex: 1, fontFamily: F.regular, fontSize: 15, color: C.ink, lineHeight: 22 },
   tip: { backgroundColor: C.butter, borderRadius: R.md, padding: 14, marginTop: 6 },
   tipText: { fontFamily: F.regular, fontSize: 14, color: C.ink, lineHeight: 20 },
-  ctaWrap: { position: "absolute", left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 10, backgroundColor: C.cream },
+  ctaWrap: { position: "absolute", left: 0, right: 0, paddingHorizontal: 20, paddingVertical: 10, backgroundColor: C.cream },
   cta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: C.forest, borderRadius: R.pill, paddingLeft: 24, padding: 6 },
   ctaText: { fontFamily: F.bold, color: C.white, fontSize: 16 },
   ctaArrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.sun, alignItems: "center", justifyContent: "center" },
