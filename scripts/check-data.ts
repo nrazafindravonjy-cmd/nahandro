@@ -2,6 +2,7 @@
 import { RECIPES } from "../src/data/recipes";
 import { INGREDIENT_MAP, INGREDIENTS } from "../src/data/ingredients";
 import { PRICES } from "../src/data/prices";
+import { lineCost } from "../src/data/cost";
 
 const problems: string[] = [];
 const expect = (ok: boolean, message: string) => { if (!ok) problems.push(message); };
@@ -29,6 +30,8 @@ for (const r of RECIPES) {
 
 for (const i of INGREDIENTS) expect(!!PRICES[i.id], `no price for ingredient ${i.id}`);
 for (const id of Object.keys(PRICES)) expect(INGREDIENT_MAP.has(id), `price for unknown ingredient ${id}`);
+for (const r of RECIPES) for (const i of r.ingredients)
+  if (i.amount?.kind === "exact") expect(lineCost(i.id, i.amount, i.quantity.fr) != null, `${r.slug}: no purchase conversion for ${i.id} (${i.quantity.fr})`);
 
 if (problems.length) {
   console.error(problems.join("\n"));

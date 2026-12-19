@@ -18,3 +18,5 @@ export const COURSE_LABELS: Record<Course, { fr: string; en: string }> = {
   breakfast: { fr: "Petit-déj", en: "Breakfast" },
   drink: { fr: "Boissons", en: "Drinks" },
 };
+
+export { recipeCost, formatAr } from "../../src/data/cost";
