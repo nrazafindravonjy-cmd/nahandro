@@ -38,7 +38,7 @@ export default function Home() {
         <View style={st.logoRow}>
           <Text style={st.logo}>Nahandro</Text>
           {/* Offset so the toggle's top lines up with the cap height of "N", "h" and "d". */}
-          <View style={{ marginTop: 10 }}><LangToggle /></View>
+          <View style={{ position: "absolute", right: 0, top: 10 }}><LangToggle /></View>
         </View>
         <Text style={st.hello}>{t.hello}</Text>
       </View>
@@ -90,7 +90,7 @@ const st = StyleSheet.create({
   top: { paddingHorizontal: 20, paddingBottom: 16 },
   logoRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
   logo: { fontFamily: F.display, fontSize: 32, color: C.forest, includeFontPadding: false },
-  hello: { fontFamily: F.regular, fontSize: 14, color: C.muted, marginTop: 2 },
+  hello: { fontFamily: F.regular, fontSize: 14, color: C.muted, marginTop: -2, paddingRight: 100 },
   searchWrap: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 20, paddingHorizontal: 16, backgroundColor: C.white, borderRadius: R.pill, borderWidth: 1, borderColor: C.line },
   search: { flex: 1, paddingVertical: 12, fontFamily: F.regular, fontSize: 15, color: C.ink },
   section: { fontFamily: F.display, fontSize: 24, color: C.ink, marginTop: 24, marginLeft: 20 },
