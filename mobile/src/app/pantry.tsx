@@ -74,7 +74,7 @@ export default function Pantry() {
           </View>
         ))}
         {have.length > 0 && (
-          <Pressable onPress={() => router.replace("/")} style={st.cta}><Text style={st.ctaText}>{t.seeRecipes} →</Text></Pressable>
+          <Pressable onPress={() => router.replace("/")} style={st.cta}><Text style={st.ctaText}>{t.seeRecipes}</Text></Pressable>
         )}
       </ScrollView>
       <BottomBar active="pantry" />

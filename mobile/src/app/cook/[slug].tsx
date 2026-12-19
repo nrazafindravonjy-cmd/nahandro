@@ -45,10 +45,10 @@ export default function CookScreen() {
 
       <View style={st.nav}>
         <Pressable disabled={step === 0} onPress={() => setStep(step - 1)} style={[st.btn, st.btnGhost, step === 0 && { opacity: 0.35 }]}>
-          <Text style={[st.btnText, { color: C.butter }]}>← {t.prev}</Text>
+          <Text style={[st.btnText, { color: C.butter }]}>{t.prev}</Text>
         </Pressable>
         <Pressable onPress={() => (last ? close() : setStep(step + 1))} style={[st.btn, { backgroundColor: C.sun }]}>
-          <Text style={[st.btnText, { color: C.forest }]}>{last ? t.done : `${t.next} →`}</Text>
+          <Text style={[st.btnText, { color: C.forest }]}>{last ? t.done : t.next}</Text>
         </Pressable>
       </View>
       <BottomBar />
@@ -74,7 +74,7 @@ function Timer({ minutes, lang }: { minutes: number; lang: Lang }) {
     <View style={st.timer}>
       <Text style={st.time}>{left === 0 ? t.timeUp : `${mm}:${ss}`}</Text>
       <Pressable onPress={() => (left === 0 ? (setLeft(minutes * 60), setRunning(true)) : setRunning(!running))} style={st.timerBtn}>
-        <Text style={st.timerBtnText}>{left === 0 ? t.reset : running ? t.pause : `⏲ ${t.start}`}</Text>
+        <Text style={st.timerBtnText}>{left === 0 ? t.reset : running ? t.pause : t.start}</Text>
       </Pressable>
     </View>
   );
@@ -95,10 +95,10 @@ const st = StyleSheet.create({
   stepText: { fontFamily: F.display, fontSize: 28, lineHeight: 38, color: C.ink, marginTop: 12 },
   timer: { flexDirection: "row", alignItems: "center", gap: 16, marginTop: 28 },
   time: { fontFamily: F.bold, fontSize: 40, color: C.forest, fontVariant: ["tabular-nums"] },
-  timerBtn: { backgroundColor: C.forest, borderRadius: R.pill, paddingHorizontal: 18, paddingVertical: 10 },
+  timerBtn: { backgroundColor: C.forest, borderRadius: R.pill, paddingHorizontal: 18, paddingVertical: 10, alignItems: "center", justifyContent: "center" },
   timerBtnText: { fontFamily: F.bold, color: C.white, fontSize: 14 },
   nav: { flexDirection: "row", gap: 12, marginTop: 20 },
-  btn: { flex: 1, borderRadius: R.pill, paddingVertical: 16, alignItems: "center" },
+  btn: { flex: 1, borderRadius: R.pill, paddingVertical: 16, alignItems: "center", justifyContent: "center" },
   btnGhost: { borderWidth: 1.5, borderColor: C.butter },
   btnText: { fontFamily: F.bold, fontSize: 16 },
 });

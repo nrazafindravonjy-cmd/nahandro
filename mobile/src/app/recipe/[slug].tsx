@@ -80,8 +80,7 @@ export default function RecipeScreen() {
       <View style={[st.ctaWrap, { bottom: barH }]}>
         <Link href={{ pathname: "/cook/[slug]", params: { slug: recipe.slug } }} asChild>
           <Pressable style={st.cta}>
-            <Text style={st.ctaText}>👩‍🍳  {t.cook}</Text>
-            <View style={st.ctaArrow}><Text style={{ color: C.forest, fontSize: 18 }}>→</Text></View>
+            <Text style={st.ctaText}>{t.cook}</Text>
           </Pressable>
         </Link>
       </View>
@@ -114,7 +113,6 @@ const st = StyleSheet.create({
   tip: { backgroundColor: C.butter, borderRadius: R.md, padding: 14, marginTop: 6 },
   tipText: { fontFamily: F.regular, fontSize: 14, color: C.ink, lineHeight: 20 },
   ctaWrap: { position: "absolute", left: 0, right: 0, paddingHorizontal: 20, paddingVertical: 10, backgroundColor: C.cream },
-  cta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", backgroundColor: C.forest, borderRadius: R.pill, paddingLeft: 24, padding: 6 },
-  ctaText: { fontFamily: F.bold, color: C.white, fontSize: 16 },
-  ctaArrow: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.sun, alignItems: "center", justifyContent: "center" },
+  cta: { height: 56, alignItems: "center", justifyContent: "center", backgroundColor: C.forest, borderRadius: R.pill },
+  ctaText: { fontFamily: F.bold, color: C.white, fontSize: 16, textAlign: "center" },
 });

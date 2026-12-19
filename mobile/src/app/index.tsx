@@ -35,11 +35,12 @@ export default function Home() {
   const header = (
     <View>
       <View style={[st.top, { paddingTop: insets.top + 12 }]}>
-        <Text style={st.logo}>Nahandro</Text>
-        <View style={st.helloRow}>
-          <Text style={[st.hello, { flex: 1 }]}>{t.hello}</Text>
-          <LangToggle />
+        <View style={st.logoRow}>
+          <Text style={st.logo}>Nahandro</Text>
+          {/* Offset so the toggle's top lines up with the cap height of "N", "h" and "d". */}
+          <View style={{ marginTop: 10 }}><LangToggle /></View>
         </View>
+        <Text style={st.hello}>{t.hello}</Text>
       </View>
       <View style={st.searchWrap}>
         <Text style={{ fontSize: 16 }}>🔎</Text>
@@ -87,8 +88,8 @@ export default function Home() {
 
 const st = StyleSheet.create({
   top: { paddingHorizontal: 20, paddingBottom: 16 },
-  helloRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  logo: { fontFamily: F.display, fontSize: 32, color: C.forest },
+  logoRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
+  logo: { fontFamily: F.display, fontSize: 32, color: C.forest, includeFontPadding: false },
   hello: { fontFamily: F.regular, fontSize: 14, color: C.muted, marginTop: 2 },
   searchWrap: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 20, paddingHorizontal: 16, backgroundColor: C.white, borderRadius: R.pill, borderWidth: 1, borderColor: C.line },
   search: { flex: 1, paddingVertical: 12, fontFamily: F.regular, fontSize: 15, color: C.ink },
@@ -96,6 +97,6 @@ const st = StyleSheet.create({
   chips: { gap: 8, paddingHorizontal: 20, paddingTop: 24, paddingBottom: 4 },
   count: { fontFamily: F.medium, fontSize: 13, color: C.muted, marginLeft: 20, marginTop: 12, marginBottom: 4 },
   empty: { fontFamily: F.regular, color: C.muted, textAlign: "center" },
-  reset: { backgroundColor: C.forest, borderRadius: R.pill, paddingHorizontal: 20, paddingVertical: 10 },
+  reset: { backgroundColor: C.forest, borderRadius: R.pill, paddingHorizontal: 20, paddingVertical: 10, alignItems: "center", justifyContent: "center" },
   resetText: { fontFamily: F.semibold, color: C.white },
 });
