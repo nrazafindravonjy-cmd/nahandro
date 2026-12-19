@@ -20,3 +20,5 @@ export const COURSE_LABELS: Record<Course, { fr: string; en: string }> = {
 };
 
 export { recipeCost, formatAr } from "../../src/data/cost";
+export { planBudget, minimumBudget } from "../../src/data/budget";
+export type { PriceUnit } from "../../src/data/prices";

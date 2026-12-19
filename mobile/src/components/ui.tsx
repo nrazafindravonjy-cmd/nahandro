@@ -99,16 +99,17 @@ export function FeaturedCard({ recipe, width }: { recipe: Recipe; width: number 
   );
 }
 
-type Tab = "home" | "pantry" | "favorites";
+type Tab = "home" | "pantry" | "budget" | "favorites";
 export const useBarHeight = () => 50 + Math.max(useSafeAreaInsets().bottom, 8);
 
 export function BottomBar({ active }: { active?: Tab }) {
   const insets = useSafeAreaInsets();
   const { lang, have, favorites } = useStore();
   const t = T[lang];
-  const items: { key: Tab; href: "/" | "/pantry" | "/favorites"; icon: "home" | "basket" | "heart"; label: string; badge?: number }[] = [
+  const items: { key: Tab; href: "/" | "/pantry" | "/budget" | "/favorites"; icon: "home" | "basket" | "wallet" | "heart"; label: string; badge?: number }[] = [
     { key: "home", href: "/", icon: "home", label: t.recipes },
     { key: "pantry", href: "/pantry", icon: "basket", label: t.pantry, badge: have.length },
+    { key: "budget", href: "/budget", icon: "wallet", label: t.budget },
     { key: "favorites", href: "/favorites", icon: "heart", label: t.favorites, badge: favorites.length },
   ];
   return (

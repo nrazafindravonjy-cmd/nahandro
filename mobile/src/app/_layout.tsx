@@ -25,6 +25,7 @@ export default function Layout() {
         <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.cream }, animation: "slide_from_right" }}>
           <Stack.Screen name="index" options={{ animation: "none" }} />
           <Stack.Screen name="pantry" options={{ animation: "none" }} />
+          <Stack.Screen name="budget" options={{ animation: "none" }} />
           <Stack.Screen name="favorites" options={{ animation: "none" }} />
           <Stack.Screen name="cook/[slug]" options={{ animation: "slide_from_bottom" }} />
         </Stack>
