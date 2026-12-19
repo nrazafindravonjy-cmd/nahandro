@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, FeaturedCard, LangToggle, RecipeCard, Screen } from "../components/ui";
 import { COURSES, COURSE_LABELS, cuisineLabel, RECIPES, type Course } from "../data";
 import { T } from "../i18n";
-import { hasIng, useStore } from "../store";
+import { matchRecipe, useStore } from "../store";
 import { C, F, R } from "../theme";
 
 const normalize = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -28,8 +28,11 @@ export default function Home() {
     const q = normalize(query);
     return RECIPES.filter((r) => (course === "all" || r.course === course) &&
       (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine} ${cuisineLabel(r.cuisine, "en")}`).includes(q)))
-      .map((r) => ({ r, score: r.ingredients.filter((i) => hasIng(haveSet, i.id)).length }))
-      .sort((a, b) => (haveSet.size ? b.score - a.score : 0));
+      .map((r) => ({ r, m: matchRecipe(r, haveSet) }))
+      // With a basket, only recipes that use at least one ticked ingredient, the closest first.
+      .filter((x) => !haveSet.size || x.m.picked > 0)
+      .sort((a, b) => (haveSet.size ? a.m.missing - b.m.missing || b.m.picked - a.m.picked : 0))
+      .map(({ r, m }) => ({ r, score: m.owned }));
   }, [query, course, haveSet]);
   // Fixed card width so an odd last card does not stretch across both columns.
   const cardStyle = useMemo(() => ({ width: (Math.min(width, 700) - 52) / 2 }), [width]);

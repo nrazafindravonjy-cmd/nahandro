@@ -64,3 +64,13 @@ export const useLang = () => useContext(LangCtx);
 // Basics every kitchen has: always counted as available when matching recipes.
 export const STAPLES = new Set(["water", "salt", "black_pepper", "vegetable_oil"]);
 export const hasIng = (have: Set<string>, id: string) => STAPLES.has(id) || have.has(id);
+
+/** How a recipe matches the basket. `picked` only counts ingredients the user ticked, so a recipe
+ *  is never suggested just because it uses water, salt, pepper or oil. */
+export function matchRecipe(r: { ingredients: { id: string }[] }, have: Set<string>) {
+  let owned = 0, picked = 0;
+  for (const i of r.ingredients) {
+    if (have.has(i.id)) { owned++; picked++; } else if (STAPLES.has(i.id)) owned++;
+  }
+  return { owned, picked, missing: r.ingredients.length - owned };
+}

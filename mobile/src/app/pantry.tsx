@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, RecipeCard, Screen } from "../components/ui";
 import { CATEGORY_LABELS, INGREDIENTS, RECIPES, type Category } from "../data";
 import { T } from "../i18n";
-import { hasIng, useStore } from "../store";
+import { hasIng, matchRecipe, useStore } from "../store";
 import { C, F, R } from "../theme";
 import { ingredientEmoji } from "../visuals";
 
@@ -33,9 +33,10 @@ export default function Pantry() {
   })).filter((g) => g.items.length), [cat, query]);
 
   const best = useMemo(() => RECIPES
-    .map((r) => ({ r, score: r.ingredients.filter((i) => hasIng(haveSet, i.id)).length }))
-    .filter((x) => x.score > 0 && haveSet.size > 0)
-    .sort((a, b) => (a.r.ingredients.length - a.score) - (b.r.ingredients.length - b.score) || b.score - a.score)
+    .map((r) => ({ r, m: matchRecipe(r, haveSet) }))
+    .filter((x) => x.m.picked > 0)
+    .sort((a, b) => a.m.missing - b.m.missing || b.m.picked - a.m.picked)
+    .map(({ r, m }) => ({ r, score: m.owned }))
     .slice(0, 10), [haveSet]);
 
   return (
@@ -49,6 +50,7 @@ export default function Pantry() {
         <TextInput value={q} onChangeText={setQ} placeholder={t.pantrySearch} placeholderTextColor={C.muted} style={st.search} underlineColorAndroid="transparent" />
 
         {have.length === 0 && <Text style={st.empty}>{t.noMatch}</Text>}
+        {have.length > 0 && best.length === 0 && <Text style={st.empty}>{t.noneForBasket}</Text>}
         {best.length > 0 && (
           <>
             <Text style={st.section}>{t.seeRecipes}</Text>
@@ -69,7 +71,7 @@ export default function Pantry() {
               {items.map((i) => {
                 const on = haveSet.has(i.id);
                 return (
-                  <Pressable key={i.id} onPress={() => toggleHave(i.id)} style={[st.tile, { width: tileW }, on && st.tileOn]} accessibilityState={{ selected: on }}>
+                  <Pressable key={i.id} onPress={() => toggleHave(i.id)} style={[st.tile, { width: tileW, height: Math.round(tileW / 0.9) }, on && st.tileOn]} accessibilityState={{ selected: on }}>
                     <Text style={{ fontSize: 24 }}>{ingredientEmoji(i.id)}</Text>
                     <Text style={[st.tileText, on && { color: C.white }]} numberOfLines={2}>{i[lang]}</Text>
                   </Pressable>
@@ -96,7 +98,7 @@ const st = StyleSheet.create({
   section: { fontFamily: F.display, fontSize: 22, color: C.ink, marginTop: 24, marginBottom: 10, marginLeft: 20 },
   group: { fontFamily: F.bold, fontSize: 12, letterSpacing: 1, textTransform: "uppercase", color: C.leaf, marginLeft: 20, marginBottom: 10 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 20 },
-  tile: { aspectRatio: 0.9, borderRadius: R.md, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, alignItems: "center", justifyContent: "center", padding: 6, gap: 4 },
+  tile: { borderRadius: R.md, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, alignItems: "center", justifyContent: "center", padding: 6, gap: 4 },
   tileOn: { backgroundColor: C.forest, borderColor: C.forest },
   tileText: { fontFamily: F.medium, fontSize: 12, lineHeight: 15, color: C.ink, textAlign: "center" },
   empty: { fontFamily: F.regular, color: C.leaf, fontSize: 14, marginHorizontal: 20, marginTop: 16, padding: 14, borderRadius: R.md, backgroundColor: C.sage },

@@ -28,9 +28,16 @@ export const needsRice = (r: Recipe) =>
   !r.ingredients.some((i) => { const c = INGREDIENT_MAP.get(i.id)?.category; return c === "cereal" || c === "tuber"; });
 
 // Small deterministic PRNG so "another menu" is reproducible.
+// mulberry32: consecutive seeds (1, 2, 3...) give unrelated sequences, so "another menu" really changes.
 function rng(seed: number) {
-  let s = seed >>> 0 || 1;
-  return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+  let s = (seed * 0x9e3779b9) >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
 }
 
 // What the shop actually sells: whole pieces and bunches, kilos and litres by 50 g / 50 ml.
