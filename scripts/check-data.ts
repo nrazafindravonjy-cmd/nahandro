@@ -1,0 +1,33 @@
+// Data checks for the recipe list: run with `npm run check:data`. Exits non-zero on any problem.
+import { RECIPES } from "../src/data/recipes";
+import { INGREDIENT_MAP } from "../src/data/ingredients";
+
+const problems: string[] = [];
+const expect = (ok: boolean, message: string) => { if (!ok) problems.push(message); };
+const slugs = new Set<string>();
+
+for (const r of RECIPES) {
+  expect(!slugs.has(r.slug), `duplicate slug ${r.slug}`);
+  slugs.add(r.slug);
+  for (const l of ["fr", "en"] as const) {
+    expect(!!r.title[l]?.trim(), `${r.slug}: missing title (${l})`);
+    expect(!!r.description[l]?.trim(), `${r.slug}: missing description (${l})`);
+  }
+  expect(r.steps.length > 0 && r.ingredients.length > 0, `${r.slug}: no steps or ingredients`);
+  expect(r.servings > 0 && r.prepMinutes >= 0 && r.cookMinutes >= 0, `${r.slug}: invalid numbers`);
+  r.steps.forEach((s, k) => {
+    expect(!!s.fr.trim() && !!s.en.trim(), `${r.slug}: empty step ${k + 1}`);
+    if (s.timerMinutes !== undefined) expect(s.timerMinutes > 0, `${r.slug}: bad timer on step ${k + 1}`);
+  });
+  for (const i of r.ingredients) {
+    expect(INGREDIENT_MAP.has(i.id), `${r.slug}: unknown ingredient ${i.id}`);
+    expect(!!i.amount, `${r.slug}: quantity not understood "${i.quantity.fr}"`);
+    if (i.amount?.kind === "exact") expect(i.amount.value > 0 && Number.isFinite(i.amount.value), `${r.slug}: bad amount "${i.quantity.fr}"`);
+  }
+}
+
+if (problems.length) {
+  console.error(problems.join("\n"));
+  process.exit(1);
+}
+console.log(`${RECIPES.length} recipes OK`);

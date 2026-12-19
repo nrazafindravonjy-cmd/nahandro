@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Amount } from "@/data/quantity";
 import { INGREDIENT_IDS } from "@/data/ingredients";
 
 export const COURSES = ["starter", "main", "side", "dessert", "snack", "breakfast", "drink"] as const;
@@ -32,4 +33,9 @@ export const RecipeSchema = z.object({
   tips: Bi.optional(),
 });
 
-export type Recipe = z.infer<typeof RecipeSchema> & { slug: string };
+type RecipeBase = z.infer<typeof RecipeSchema>;
+export type Recipe = Omit<RecipeBase, "ingredients"> & {
+  slug: string;
+  // `amount` is filled in from the quantity text when the recipe list is assembled.
+  ingredients: (RecipeBase["ingredients"][number] & { amount?: Amount | null })[];
+};

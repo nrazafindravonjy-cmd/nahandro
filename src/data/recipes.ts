@@ -1,3 +1,4 @@
+import { parseQuantity } from "./quantity";
 import type { Recipe } from "@/lib/types";
 import { WORLD_RECIPES } from "./recipes-world";
 import { MG_RECIPES } from "./recipes-mg";
@@ -176,4 +177,9 @@ const MALAGASY_CLASSICS: Recipe[] = [
   },
 ];
 
-export const RECIPES: Recipe[] = [...MALAGASY_CLASSICS, ...MG_RECIPES, ...WORLD_RECIPES, ...ASIA_RECIPES, ...EUROPE_RECIPES, ...AFRICA_AMERICAS_RECIPES, ...EVERYDAY_RECIPES, ...BATCH6_RECIPES, ...BATCH7_RECIPES, ...ITALY_RECIPES, ...SPAIN_MEXICO_RECIPES];
+const ALL: Recipe[] = [...MALAGASY_CLASSICS, ...MG_RECIPES, ...WORLD_RECIPES, ...ASIA_RECIPES, ...EUROPE_RECIPES, ...AFRICA_AMERICAS_RECIPES, ...EVERYDAY_RECIPES, ...BATCH6_RECIPES, ...BATCH7_RECIPES, ...ITALY_RECIPES, ...SPAIN_MEXICO_RECIPES];
+
+export const RECIPES: Recipe[] = ALL.map((r) => ({
+  ...r,
+  ingredients: r.ingredients.map((i) => ({ ...i, amount: parseQuantity(i.quantity.fr) })),
+}));
