@@ -8,8 +8,9 @@ import { StoreProvider } from "../store";
 import { C } from "../theme";
 
 export default function Layout() {
-  const [loaded] = useFonts({ HankenGrotesk_400Regular, HankenGrotesk_500Medium, HankenGrotesk_600SemiBold, HankenGrotesk_700Bold, HankenGrotesk_800ExtraBold });
-  if (!loaded) return <View style={{ flex: 1, backgroundColor: C.cream }} />;
+  const [loaded, fontError] = useFonts({ HankenGrotesk_400Regular, HankenGrotesk_500Medium, HankenGrotesk_600SemiBold, HankenGrotesk_700Bold, HankenGrotesk_800ExtraBold });
+  // If a font fails to load, fall back to the system font instead of staying on a blank screen.
+  if (!loaded && !fontError) return <View style={{ flex: 1, backgroundColor: C.cream }} />;
   return (
     <SafeAreaProvider>
       <StoreProvider>

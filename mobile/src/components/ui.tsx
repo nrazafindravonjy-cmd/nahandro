@@ -1,10 +1,10 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Link } from "expo-router";
-import type { ReactNode } from "react";
+import { Link, router } from "expo-router";
+import { memo, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COURSE_LABELS, type Recipe } from "../data";
-import { useStore } from "../store";
+import { useLang, useStore } from "../store";
 import { C, F, R } from "../theme";
 import { T } from "../i18n";
 import { formatMinutes, totalMinutes } from "../../../src/data/time";
@@ -40,7 +40,7 @@ export function LangToggle() {
   return (
     <View style={s.lang}>
       {(["fr", "en"] as const).map((l) => (
-        <Pressable key={l} onPress={() => setLang(l)} style={[s.langBtn, lang === l && { backgroundColor: C.forest }]}>
+        <Pressable key={l} onPress={() => setLang(l)} hitSlop={6} accessibilityRole="button" accessibilityState={{ selected: lang === l }} style={[s.langBtn, lang === l && { backgroundColor: C.forest }]}>
           <Text style={[s.langText, lang === l && { color: C.white }]}>{l.toUpperCase()}</Text>
         </Pressable>
       ))}
@@ -49,7 +49,7 @@ export function LangToggle() {
 }
 
 export function Meta({ recipe, light }: { recipe: Recipe; light?: boolean }) {
-  const { lang } = useStore();
+  const lang = useLang();
   const t = T[lang];
   const color = light ? C.butter : C.muted;
   return (
@@ -61,8 +61,8 @@ export function Meta({ recipe, light }: { recipe: Recipe; light?: boolean }) {
   );
 }
 
-export function RecipeCard({ recipe, score, style }: { recipe: Recipe; score?: number; style?: ViewStyle }) {
-  const { lang } = useStore();
+export const RecipeCard = memo(function RecipeCard({ recipe, score, style }: { recipe: Recipe; score?: number; style?: ViewStyle }) {
+  const lang = useLang();
   return (
     <Link href={{ pathname: "/recipe/[slug]", params: { slug: recipe.slug } }} asChild>
       <Pressable style={StyleSheet.flatten([s.card, style])}>
@@ -81,10 +81,10 @@ export function RecipeCard({ recipe, score, style }: { recipe: Recipe; score?: n
       </Pressable>
     </Link>
   );
-}
+});
 
 export function FeaturedCard({ recipe, width }: { recipe: Recipe; width: number }) {
-  const { lang } = useStore();
+  const lang = useLang();
   return (
     <Link href={{ pathname: "/recipe/[slug]", params: { slug: recipe.slug } }} asChild>
       <Pressable style={StyleSheet.flatten([s.featured, { width }])}>
@@ -116,7 +116,8 @@ export function BottomBar({ active }: { active?: Tab }) {
       {items.map((it) => {
         const on = active === it.key;
         return (
-          <Link key={it.key} href={it.href} replace asChild>
+          // dismissTo returns to the tab if it is already in the stack instead of piling up copies of it.
+          <Link key={it.key} href={it.href} dismissTo asChild disabled={on}>
             <Pressable accessibilityRole="tab" accessibilityLabel={it.label} accessibilityState={{ selected: on }} hitSlop={8} style={s.barItem}>
               <Ionicons name={on ? it.icon : (`${it.icon}-outline` as const)} size={27} color={C.forest} />
               {!!it.badge && !on && <View style={s.badge}><Text style={s.badgeText}>{it.badge > 99 ? "99+" : it.badge}</Text></View>}
@@ -125,6 +126,19 @@ export function BottomBar({ active }: { active?: Tab }) {
         );
       })}
     </View>
+  );
+}
+
+export function NotFound() {
+  const t = T[useLang()];
+  return (
+    <Screen>
+      <View style={s.nf}>
+        <Text style={s.nfText}>{t.notFound}</Text>
+        <Pressable onPress={() => router.dismissTo("/")} style={s.nfBtn} accessibilityRole="button"><Text style={s.nfBtnText}>{t.recipes}</Text></Pressable>
+      </View>
+      <BottomBar />
+    </Screen>
   );
 }
 
@@ -139,6 +153,10 @@ export function Screen({ children }: { children: ReactNode }) {
 }
 
 const s = StyleSheet.create({
+  nf: { flex: 1, alignItems: "center", justifyContent: "center", gap: 16, padding: 40 },
+  nfText: { fontFamily: F.semibold, fontSize: 16, color: C.ink, textAlign: "center" },
+  nfBtn: { height: 52, paddingHorizontal: 28, borderRadius: R.pill, backgroundColor: C.forest, alignItems: "center", justifyContent: "center" },
+  nfBtnText: { fontFamily: F.bold, fontSize: 15, color: C.white },
   plateOuter: { backgroundColor: C.white, alignItems: "center", justifyContent: "center", shadowColor: C.forest, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   side: { position: "absolute", backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#F7F3DC", elevation: 3, shadowColor: "#24452F", shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   plateInner: { alignItems: "center", justifyContent: "center" },

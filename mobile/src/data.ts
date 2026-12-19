@@ -1,7 +1,9 @@
 // Shared with the web app: the recipes and the Malagasy ingredient list live in ../../src/data.
 import type { Recipe } from "../../src/lib/types";
 export type { Recipe };
-export { RECIPES } from "../../src/data/recipes";
+import { RECIPES } from "../../src/data/recipes";
+export { RECIPES };
+export const RECIPE_MAP = new Map(RECIPES.map((r) => [r.slug, r]));
 export { INGREDIENTS, INGREDIENT_MAP, CATEGORY_LABELS } from "../../src/data/ingredients";
 export type { Category, Ingredient } from "../../src/data/ingredients";
 

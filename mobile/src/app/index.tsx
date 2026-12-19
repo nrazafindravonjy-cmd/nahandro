@@ -18,7 +18,7 @@ function featuredToday() {
 export default function Home() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { lang, have } = useStore();
+  const { lang, haveSet } = useStore();
   const t = T[lang];
   const [query, setQuery] = useState("");
   const [course, setCourse] = useState<Course | "all">("all");
@@ -28,9 +28,11 @@ export default function Home() {
     const q = normalize(query);
     return RECIPES.filter((r) => (course === "all" || r.course === course) &&
       (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine}`).includes(q)))
-      .map((r) => ({ r, score: r.ingredients.filter((i) => hasIng(have, i.id)).length }))
-      .sort((a, b) => (have.length ? b.score - a.score : 0));
-  }, [query, course, have]);
+      .map((r) => ({ r, score: r.ingredients.filter((i) => hasIng(haveSet, i.id)).length }))
+      .sort((a, b) => (haveSet.size ? b.score - a.score : 0));
+  }, [query, course, haveSet]);
+  // Fixed card width so an odd last card does not stretch across both columns.
+  const cardStyle = useMemo(() => ({ width: (Math.min(width, 700) - 52) / 2 }), [width]);
 
   const header = (
     <View>
@@ -63,7 +65,7 @@ export default function Home() {
         <Chip label={t.all} active={course === "all"} onPress={() => setCourse("all")} />
         {COURSES.map((c) => <Chip key={c} label={COURSE_LABELS[c][lang]} active={course === c} onPress={() => setCourse(c)} />)}
       </ScrollView>
-      <Text style={st.count}>{list.length} {t.count}</Text>
+      <Text style={st.count}>{list.length} {list.length > 1 ? t.count : t.countOne}</Text>
     </View>
   );
 
@@ -75,10 +77,13 @@ export default function Home() {
         numColumns={2}
         ListHeaderComponent={header}
         ListEmptyComponent={<View style={{ alignItems: "center", marginTop: 40, gap: 14 }}><Text style={st.empty}>{t.none}</Text><Pressable onPress={() => { setQuery(""); setCourse("all"); }} style={st.reset}><Text style={st.resetText}>{t.reset2}</Text></Pressable></View>}
-        columnWrapperStyle={{ gap: 12, paddingHorizontal: 20 }}
+        columnWrapperStyle={st.row}
         contentContainerStyle={{ gap: 12, paddingBottom: 120 }}
-        renderItem={({ item }) => <RecipeCard recipe={item.r} score={have.length ? item.score : undefined} style={{ flex: 1 }} />}
-        initialNumToRender={10}
+        renderItem={({ item }) => <RecipeCard recipe={item.r} score={haveSet.size ? item.score : undefined} style={cardStyle} />}
+        initialNumToRender={8}
+        maxToRenderPerBatch={8}
+        windowSize={7}
+        removeClippedSubviews
         keyboardShouldPersistTaps="handled"
       />
       <BottomBar active="home" />
@@ -88,6 +93,7 @@ export default function Home() {
 
 const st = StyleSheet.create({
   top: { paddingHorizontal: 20, paddingBottom: 16 },
+  row: { gap: 12, paddingHorizontal: 20 },
   logoRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
   logo: { fontFamily: F.display, fontSize: 32, color: C.forest, includeFontPadding: false },
   hello: { fontFamily: F.regular, fontSize: 14, color: C.muted, marginTop: -2, paddingRight: 100 },

@@ -1,8 +1,8 @@
 import { Link, router, useLocalSearchParams } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { BottomBar, Meta, Plate, Screen, useBarHeight } from "../../components/ui";
-import { COURSE_LABELS, INGREDIENT_MAP, RECIPES } from "../../data";
+import { BottomBar, Meta, NotFound, Plate, Screen, useBarHeight } from "../../components/ui";
+import { COURSE_LABELS, INGREDIENT_MAP, RECIPE_MAP } from "../../data";
 import { T } from "../../i18n";
 import { hasIng, useStore } from "../../store";
 import { C, F, R } from "../../theme";
@@ -10,24 +10,24 @@ import { ingredientEmoji } from "../../visuals";
 
 export default function RecipeScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const recipe = RECIPES.find((r) => r.slug === slug);
+  const recipe = RECIPE_MAP.get(String(slug));
   const insets = useSafeAreaInsets();
   const barH = useBarHeight();
-  const { lang, have, favorites, toggleFavorite } = useStore();
+  const { lang, have, haveSet, favorites, toggleFavorite } = useStore();
   const t = T[lang];
-  if (!recipe) return <Screen><Text style={{ margin: 40 }}>404</Text></Screen>;
+  if (!recipe) return <NotFound />;
   const fav = favorites.includes(recipe.slug);
-  const owned = recipe.ingredients.filter((i) => hasIng(have, i.id)).length;
+  const owned = recipe.ingredients.filter((i) => hasIng(haveSet, i.id)).length;
 
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ paddingBottom: barH + 90 }}>
         <View style={[st.hero, { paddingTop: insets.top + 8 }]}>
           <View style={st.topRow}>
-            <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} style={st.round} accessibilityLabel="Back">
+            <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} style={st.round} accessibilityLabel={t.back}>
               <Text style={st.roundText}>←</Text>
             </Pressable>
-            <Pressable onPress={() => toggleFavorite(recipe.slug)} style={st.round} accessibilityLabel="Favorite">
+            <Pressable onPress={() => toggleFavorite(recipe.slug)} style={st.round} accessibilityLabel={t.favorites} accessibilityState={{ selected: fav }}>
               <Text style={[st.roundText, { color: fav ? "#C2412D" : C.forest }]}>{fav ? "♥" : "♡"}</Text>
             </Pressable>
           </View>
@@ -45,7 +45,7 @@ export default function RecipeScreen() {
             {have.length > 0 && <Text style={st.owned}>{t.youHave} {owned}/{recipe.ingredients.length}</Text>}
           </View>
           {recipe.ingredients.map((ing, k) => {
-            const on = hasIng(have, ing.id);
+            const on = hasIng(haveSet, ing.id);
             return (
               <View key={k} style={st.ing}>
                 <View style={[st.ingIcon, on && { backgroundColor: C.sage }]}><Text style={{ fontSize: 22 }}>{ingredientEmoji(ing.id)}</Text></View>
