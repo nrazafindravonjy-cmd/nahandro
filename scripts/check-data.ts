@@ -1,6 +1,7 @@
 // Data checks for the recipe list: run with `npm run check:data`. Exits non-zero on any problem.
 import { RECIPES } from "../src/data/recipes";
-import { INGREDIENT_MAP } from "../src/data/ingredients";
+import { INGREDIENT_MAP, INGREDIENTS } from "../src/data/ingredients";
+import { PRICES } from "../src/data/prices";
 
 const problems: string[] = [];
 const expect = (ok: boolean, message: string) => { if (!ok) problems.push(message); };
@@ -25,6 +26,9 @@ for (const r of RECIPES) {
     if (i.amount?.kind === "exact") expect(i.amount.value > 0 && Number.isFinite(i.amount.value), `${r.slug}: bad amount "${i.quantity.fr}"`);
   }
 }
+
+for (const i of INGREDIENTS) expect(!!PRICES[i.id], `no price for ingredient ${i.id}`);
+for (const id of Object.keys(PRICES)) expect(INGREDIENT_MAP.has(id), `price for unknown ingredient ${id}`);
 
 if (problems.length) {
   console.error(problems.join("\n"));
