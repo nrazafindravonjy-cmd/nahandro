@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, RecipeCard, Screen } from "../components/ui";
 import { CATEGORY_LABELS, INGREDIENTS, RECIPES, type Category } from "../data";
@@ -13,6 +13,10 @@ const normalize = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u03
 
 export default function Pantry() {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  // 3 columns on narrow phones so that ingredient names never break mid-word.
+  const cols = width < 400 ? 3 : 4;
+  const tileW = Math.floor((Math.min(width, 600) - 40 - 8 * (cols - 1)) / cols);
   const { lang, have, toggleHave, clearHave } = useStore();
   const t = T[lang];
   const [q, setQ] = useState("");
@@ -37,7 +41,7 @@ export default function Pantry() {
           {have.length > 0 && <Pressable onPress={clearHave}><Text style={st.clear}>{t.clear} ({have.length})</Text></Pressable>}
         </View>
         <Text style={st.hint}>{t.pantryHint}</Text>
-        <TextInput value={q} onChangeText={setQ} placeholder={t.pantrySearch} placeholderTextColor={C.muted} style={st.search} />
+        <TextInput value={q} onChangeText={setQ} placeholder={t.pantrySearch} placeholderTextColor={C.muted} style={st.search} underlineColorAndroid="transparent" />
 
         {have.length === 0 && <Text style={st.empty}>{t.noMatch}</Text>}
         {best.length > 0 && (
@@ -60,7 +64,7 @@ export default function Pantry() {
               {items.map((i) => {
                 const on = have.includes(i.id);
                 return (
-                  <Pressable key={i.id} onPress={() => toggleHave(i.id)} style={[st.tile, on && st.tileOn]} accessibilityState={{ selected: on }}>
+                  <Pressable key={i.id} onPress={() => toggleHave(i.id)} style={[st.tile, { width: tileW }, on && st.tileOn]} accessibilityState={{ selected: on }}>
                     <Text style={{ fontSize: 24 }}>{ingredientEmoji(i.id)}</Text>
                     <Text style={[st.tileText, on && { color: C.white }]} numberOfLines={2}>{i[lang]}</Text>
                   </Pressable>
@@ -87,9 +91,9 @@ const st = StyleSheet.create({
   section: { fontFamily: F.display, fontSize: 22, color: C.ink, marginTop: 24, marginBottom: 10, marginLeft: 20 },
   group: { fontFamily: F.bold, fontSize: 12, letterSpacing: 1, textTransform: "uppercase", color: C.leaf, marginLeft: 20, marginBottom: 10 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 8, paddingHorizontal: 20 },
-  tile: { width: "23%", aspectRatio: 0.9, borderRadius: R.md, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, alignItems: "center", justifyContent: "center", padding: 6, gap: 4 },
+  tile: { aspectRatio: 0.9, borderRadius: R.md, backgroundColor: C.white, borderWidth: 1, borderColor: C.line, alignItems: "center", justifyContent: "center", padding: 6, gap: 4 },
   tileOn: { backgroundColor: C.forest, borderColor: C.forest },
-  tileText: { fontFamily: F.medium, fontSize: 11, color: C.ink, textAlign: "center" },
+  tileText: { fontFamily: F.medium, fontSize: 12, lineHeight: 15, color: C.ink, textAlign: "center" },
   empty: { fontFamily: F.regular, color: C.leaf, fontSize: 14, marginHorizontal: 20, marginTop: 16, padding: 14, borderRadius: R.md, backgroundColor: C.sage },
   cta: { margin: 20, backgroundColor: C.sun, borderRadius: R.pill, paddingVertical: 16, alignItems: "center" },
   ctaText: { fontFamily: F.bold, color: C.forest, fontSize: 16 },

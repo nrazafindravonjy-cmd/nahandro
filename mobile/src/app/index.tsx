@@ -42,7 +42,12 @@ export default function Home() {
       </View>
       <View style={st.searchWrap}>
         <Text style={{ fontSize: 16 }}>🔎</Text>
-        <TextInput value={query} onChangeText={setQuery} placeholder={t.search} placeholderTextColor={C.muted} style={st.search} />
+        <TextInput value={query} onChangeText={setQuery} placeholder={t.search} placeholderTextColor={C.muted} style={st.search} underlineColorAndroid="transparent" returnKeyType="search" />
+        {query.length > 0 && (
+          <Pressable onPress={() => setQuery("")} hitSlop={10} accessibilityRole="button" accessibilityLabel={t.reset2}>
+            <Text style={{ fontSize: 16, color: C.muted }}>✕</Text>
+          </Pressable>
+        )}
       </View>
       {!query && course === "all" && (
         <>

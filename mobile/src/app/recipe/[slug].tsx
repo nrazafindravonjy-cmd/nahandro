@@ -48,7 +48,7 @@ export default function RecipeScreen() {
             return (
               <View key={k} style={st.ing}>
                 <View style={[st.ingIcon, on && { backgroundColor: C.sage }]}><Text style={{ fontSize: 22 }}>{ingredientEmoji(ing.id)}</Text></View>
-                <View style={{ flex: 1 }}>
+                <View style={{ flex: 1, minWidth: 96 }}>
                   <Text style={st.ingName}>{INGREDIENT_MAP.get(ing.id)?.[lang] ?? ing.id}</Text>
                   {ing.note?.[lang] ? <Text style={st.ingNote}>{ing.note[lang]}</Text> : null}
                 </View>
@@ -104,7 +104,7 @@ const st = StyleSheet.create({
   ingIcon: { width: 44, height: 44, borderRadius: R.md, backgroundColor: C.white, alignItems: "center", justifyContent: "center" },
   ingName: { fontFamily: F.semibold, fontSize: 15, color: C.ink },
   ingNote: { fontFamily: F.regular, fontSize: 12, color: C.muted },
-  ingQty: { fontFamily: F.medium, fontSize: 14, color: C.forest, maxWidth: 120, textAlign: "right" },
+  ingQty: { fontFamily: F.medium, fontSize: 14, color: C.forest, maxWidth: "34%", flexShrink: 1, textAlign: "right" },
   step: { flexDirection: "row", gap: 12, marginBottom: 12 },
   stepNum: { width: 30, height: 30, borderRadius: 15, backgroundColor: C.forest, alignItems: "center", justifyContent: "center" },
   stepNumText: { fontFamily: F.bold, color: C.white, fontSize: 13 },

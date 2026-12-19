@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useKeepAwake } from "expo-keep-awake";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, Vibration, View } from "react-native";
+import { Pressable, StyleSheet, Text, Vibration, View, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { RECIPES } from "../../data";
 import { T, type Lang } from "../../i18n";
@@ -12,6 +12,7 @@ export default function CookScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const recipe = RECIPES.find((r) => r.slug === slug);
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const { lang } = useStore();
   const t = T[lang];
   const [step, setStep] = useState(0);
@@ -24,7 +25,7 @@ export default function CookScreen() {
   return (
     <View style={[st.root, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]}>
       <View style={st.top}>
-        <Text style={st.title} numberOfLines={1}>{recipe.title[lang]}</Text>
+        <Text style={st.title} numberOfLines={2}>{recipe.title[lang]}</Text>
         <Pressable onPress={close} style={st.close} accessibilityLabel="Close"><Text style={{ fontSize: 20, color: C.forest }}>×</Text></Pressable>
       </View>
       <View style={st.progress}>
@@ -32,9 +33,12 @@ export default function CookScreen() {
       </View>
 
       <View style={st.card}>
-        <Text style={st.stepLabel}>{t.step} {step + 1}/{recipe.steps.length}</Text>
-        <Text style={st.stepText}>{current[lang]}</Text>
-        {current.timerMinutes ? <Timer key={step} minutes={current.timerMinutes} lang={lang} /> : null}
+        {/* Long steps shrink and scroll inside the card instead of overflowing it. */}
+        <ScrollView key={step} contentContainerStyle={st.cardInner} showsVerticalScrollIndicator={false}>
+          <Text style={st.stepLabel}>{t.step} {step + 1}/{recipe.steps.length}</Text>
+          <Text style={[st.stepText, current[lang].length * (height < 700 ? 1.6 : 1) > 200 ? st.stepSmall : current[lang].length * (height < 700 ? 1.6 : 1) > 110 ? st.stepMid : null]}>{current[lang]}</Text>
+          {current.timerMinutes ? <Timer key={step} minutes={current.timerMinutes} lang={lang} /> : null}
+        </ScrollView>
       </View>
 
       <View style={st.nav}>
@@ -76,11 +80,14 @@ function Timer({ minutes, lang }: { minutes: number; lang: Lang }) {
 const st = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.forest, paddingHorizontal: 20 },
   top: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
-  title: { flex: 1, fontFamily: F.display, fontSize: 22, color: C.butter },
-  close: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.butter, alignItems: "center", justifyContent: "center" },
+  title: { flex: 1, fontFamily: F.display, fontSize: 20, lineHeight: 24, color: C.butter },
+  close: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.butter, alignItems: "center", justifyContent: "center" },
   progress: { flexDirection: "row", gap: 6, marginTop: 18 },
   dot: { flex: 1, height: 5, borderRadius: 3, backgroundColor: "#3F6248" },
-  card: { flex: 1, marginTop: 24, backgroundColor: C.cream, borderRadius: R.lg, padding: 26, justifyContent: "center" },
+  card: { flex: 1, marginTop: 24, backgroundColor: C.cream, borderRadius: R.lg, overflow: "hidden" },
+  cardInner: { flexGrow: 1, justifyContent: "center", padding: 26 },
+  stepMid: { fontSize: 24, lineHeight: 32 },
+  stepSmall: { fontSize: 20, lineHeight: 28 },
   stepLabel: { fontFamily: F.bold, color: C.leaf, fontSize: 14, letterSpacing: 1, textTransform: "uppercase" },
   stepText: { fontFamily: F.display, fontSize: 28, lineHeight: 38, color: C.ink, marginTop: 12 },
   timer: { flexDirection: "row", alignItems: "center", gap: 16, marginTop: 28 },

@@ -53,7 +53,7 @@ export function Meta({ recipe, light }: { recipe: Recipe; light?: boolean }) {
   const t = T[lang];
   const color = light ? C.butter : C.muted;
   return (
-    <View style={{ flexDirection: "row", gap: 12, flexWrap: "wrap" }}>
+    <View style={{ flexDirection: "row", columnGap: 10, rowGap: 2, flexWrap: "wrap" }}>
       <Text style={[s.meta, { color }]}>⏱ {formatMinutes(totalMinutes(recipe))}</Text>
       <Text style={[s.meta, { color }]}>👥 {recipe.servings}</Text>
       <Text style={[s.meta, { color }]}>{t.difficulty[recipe.difficulty]}</Text>
@@ -67,7 +67,7 @@ export function RecipeCard({ recipe, score, style }: { recipe: Recipe; score?: n
     <Link href={{ pathname: "/recipe/[slug]", params: { slug: recipe.slug } }} asChild>
       <Pressable style={StyleSheet.flatten([s.card, style])}>
         <Plate recipe={recipe} size={84} />
-        <Text style={s.cardCourse}>{COURSE_LABELS[recipe.course][lang]} · {recipe.cuisine}</Text>
+        <Text style={s.cardCourse} numberOfLines={1}>{COURSE_LABELS[recipe.course][lang]} · {recipe.cuisine}</Text>
         <Text style={s.cardTitle} numberOfLines={2}>{recipe.title[lang]}</Text>
         <Meta recipe={recipe} />
         {score !== undefined && score > 0 && (
@@ -88,7 +88,7 @@ export function FeaturedCard({ recipe }: { recipe: Recipe }) {
         <View style={s.featuredPlate}><Plate recipe={recipe} size={150} /></View>
         <View style={s.featuredBody}>
           <Text style={s.featuredTitle} numberOfLines={2}>{recipe.title[lang]}</Text>
-          <Text style={s.featuredDesc} numberOfLines={3}>{recipe.description[lang]}</Text>
+          <Text style={s.featuredDesc} numberOfLines={2}>{recipe.description[lang]}</Text>
         </View>
         <View style={s.arrow}><Text style={{ color: C.white, fontSize: 20 }}>→</Text></View>
       </Pressable>
@@ -137,20 +137,20 @@ const s = StyleSheet.create({
   plateOuter: { backgroundColor: C.white, alignItems: "center", justifyContent: "center", shadowColor: C.forest, shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   side: { position: "absolute", backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: "#F7F3DC", elevation: 3, shadowColor: "#24452F", shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   plateInner: { alignItems: "center", justifyContent: "center" },
-  chip: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: R.pill, backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
+  chip: { paddingHorizontal: 16, paddingVertical: 11, borderRadius: R.pill, backgroundColor: C.white, borderWidth: 1, borderColor: C.line },
   chipActive: { backgroundColor: C.forest, borderColor: C.forest },
   chipText: { fontFamily: F.medium, color: C.forest, fontSize: 14 },
   lang: { flexDirection: "row", backgroundColor: C.butter, borderRadius: R.pill, padding: 3 },
-  langBtn: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: R.pill },
+  langBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: R.pill },
   langText: { fontFamily: F.bold, fontSize: 12, color: C.forest },
   meta: { fontFamily: F.medium, fontSize: 12 },
   card: { backgroundColor: C.white, borderRadius: R.md, padding: 14, gap: 6, borderWidth: 1, borderColor: C.line },
   cardCourse: { fontFamily: F.medium, fontSize: 11, color: C.leaf, marginTop: 6 },
   cardTitle: { fontFamily: F.display, fontSize: 17, color: C.ink, lineHeight: 21 },
   score: { fontFamily: F.bold, fontSize: 12, color: C.leaf },
-  featured: { width: 230, marginTop: 70, backgroundColor: C.white, borderRadius: R.lg, paddingTop: 92, paddingHorizontal: 18, paddingBottom: 18, borderWidth: 1, borderColor: C.line },
+  featured: { width: 230, marginTop: 70, backgroundColor: C.white, borderRadius: R.lg, paddingTop: 92, paddingHorizontal: 18, paddingBottom: 60, borderWidth: 1, borderColor: C.line },
   featuredPlate: { position: "absolute", top: -70, alignSelf: "center" },
-  featuredBody: { gap: 6, minHeight: 112 },
+  featuredBody: { gap: 6, minHeight: 94 },
   featuredTitle: { fontFamily: F.display, fontSize: 22, color: C.ink, lineHeight: 26 },
   featuredDesc: { fontFamily: F.regular, fontSize: 13, color: C.muted, lineHeight: 18 },
   arrow: { position: "absolute", right: 0, bottom: 0, width: 64, height: 50, backgroundColor: C.forest, borderTopLeftRadius: R.md, borderBottomRightRadius: R.lg, alignItems: "center", justifyContent: "center" },
