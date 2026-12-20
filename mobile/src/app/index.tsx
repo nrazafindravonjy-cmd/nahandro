@@ -2,12 +2,18 @@ import { useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, FeaturedCard, LangToggle, RecipeCard, Screen } from "../components/ui";
-import { COURSES, COURSE_LABELS, cuisineLabel, RECIPES, type Course } from "../data";
+import { COURSES, COURSE_LABELS, cuisineLabel, INGREDIENT_MAP, indexText, RECIPES, searchScore, type Course } from "../data";
 import { T } from "../i18n";
 import { matchRecipe, useStore } from "../store";
 import { C, F, R } from "../theme";
 
-const normalize = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// Built once: title, cuisine and course in both languages, then the ingredients (worth less).
+const TITLE_INDEX = new Map(RECIPES.map((r) => [r.slug, indexText(`${r.title.fr} ${r.title.en} ${r.cuisine} ${cuisineLabel(r.cuisine, "en")} ${COURSE_LABELS[r.course].fr} ${COURSE_LABELS[r.course].en}`)]));
+const ING_INDEX = new Map(RECIPES.map((r) => [r.slug, indexText(r.ingredients.map((i) => { const g = INGREDIENT_MAP.get(i.id); return g ? `${g.fr} ${g.en} ${g.mg ?? ""}` : ""; }).join(" "))]));
+const recipeSearch = (slug: string, q: string) => {
+  const title = searchScore(q, TITLE_INDEX.get(slug)!);
+  return title ? 1000 + title : searchScore(q, ING_INDEX.get(slug)!);
+};
 
 // A different set of featured recipes each day.
 function featuredToday() {
@@ -25,13 +31,12 @@ export default function Home() {
   const featured = useMemo(featuredToday, []);
 
   const list = useMemo(() => {
-    const q = normalize(query);
-    return RECIPES.filter((r) => (course === "all" || r.course === course) &&
-      (!q || normalize(`${r.title.fr} ${r.title.en} ${r.cuisine} ${cuisineLabel(r.cuisine, "en")}`).includes(q)))
-      .map((r) => ({ r, m: matchRecipe(r, haveSet) }))
-      // With a basket, only recipes that use at least one ticked ingredient, the closest first.
-      .filter((x) => !haveSet.size || x.m.picked > 0)
-      .sort((a, b) => (haveSet.size ? a.m.missing - b.m.missing || b.m.picked - a.m.picked : 0))
+    const searching = query.trim().length > 0;
+    return RECIPES.filter((r) => course === "all" || r.course === course)
+      .map((r) => ({ r, s: searching ? recipeSearch(r.slug, query) : 0, m: matchRecipe(r, haveSet) }))
+      // A search looks through every recipe; without one, the basket picks the recipes it can make.
+      .filter((x) => (searching ? x.s > 0 : !haveSet.size || x.m.picked > 0))
+      .sort((a, b) => (searching ? b.s - a.s : haveSet.size ? a.m.missing - b.m.missing || b.m.picked - a.m.picked : 0))
       .map(({ r, m }) => ({ r, score: m.owned }));
   }, [query, course, haveSet]);
   // Fixed card width so an odd last card does not stretch across both columns.

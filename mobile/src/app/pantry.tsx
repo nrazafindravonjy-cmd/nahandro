@@ -3,13 +3,13 @@ import { useMemo, useState } from "react";
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, RecipeCard, Screen } from "../components/ui";
-import { CATEGORY_LABELS, INGREDIENTS, RECIPES, type Category } from "../data";
+import { CATEGORY_LABELS, indexText, INGREDIENTS, RECIPES, searchScore, type Category } from "../data";
 import { T } from "../i18n";
 import { hasIng, matchRecipe, useStore } from "../store";
 import { C, F, R } from "../theme";
 import { ingredientEmoji } from "../visuals";
 
-const normalize = (v: string) => v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const ING_INDEX = new Map(INGREDIENTS.map((i) => [i.id, indexText(`${i.fr} ${i.en} ${i.mg ?? ""}`)]));
 
 export default function Pantry() {
   const insets = useSafeAreaInsets();
@@ -21,7 +21,6 @@ export default function Pantry() {
   const t = T[lang];
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Category | "all">("all");
-  const query = normalize(q);
   // Clearing the whole pantry is destructive, so it asks first.
   const confirmClear = () =>
     Platform.OS === "web"
@@ -29,8 +28,10 @@ export default function Pantry() {
       : Alert.alert(t.clearTitle, undefined, [{ text: t.cancel, style: "cancel" }, { text: t.clear, style: "destructive", onPress: clearHave }]);
 
   const groups = useMemo(() => (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => cat === "all" || c === cat).map((c) => ({
-    c, items: INGREDIENTS.filter((i) => i.category === c && (!query || normalize(`${i.fr} ${i.en} ${i.mg ?? ""}`).includes(query))),
-  })).filter((g) => g.items.length), [cat, query]);
+    c, items: q.trim()
+      ? INGREDIENTS.map((i) => ({ i, s: i.category === c ? searchScore(q, ING_INDEX.get(i.id)!) : 0 })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.i)
+      : INGREDIENTS.filter((i) => i.category === c),
+  })).filter((g) => g.items.length), [cat, q]);
 
   const best = useMemo(() => RECIPES
     .map((r) => ({ r, m: matchRecipe(r, haveSet) }))
@@ -71,7 +72,7 @@ export default function Pantry() {
               {items.map((i) => {
                 const on = haveSet.has(i.id);
                 return (
-                  <Pressable key={i.id} onPress={() => toggleHave(i.id)} style={[st.tile, { width: tileW, height: Math.round(tileW / 0.9) }, on && st.tileOn]} accessibilityState={{ selected: on }}>
+                  <Pressable key={i.id} onPress={() => { toggleHave(i.id); if (q) setQ(""); }} style={[st.tile, { width: tileW, height: Math.round(tileW / 0.9) }, on && st.tileOn]} accessibilityState={{ selected: on }}>
                     <Text style={{ fontSize: 24 }}>{ingredientEmoji(i.id)}</Text>
                     <Text style={[st.tileText, on && { color: C.white }]} numberOfLines={2}>{i[lang]}</Text>
                   </Pressable>

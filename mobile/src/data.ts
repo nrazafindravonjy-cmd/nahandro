@@ -20,6 +20,7 @@ export const COURSE_LABELS: Record<Course, { fr: string; en: string }> = {
 };
 
 export { cuisineLabel } from "../../src/data/cuisine";
+export { indexText, searchScore, type SearchIndex } from "../../src/data/search";
 export { recipeCost, formatAr } from "../../src/data/cost";
 export { planBudget, minimumBudget } from "../../src/data/budget";
 export type { PriceUnit } from "../../src/data/prices";
