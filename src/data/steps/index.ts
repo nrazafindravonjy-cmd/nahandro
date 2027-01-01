@@ -8,5 +8,12 @@ import { STEPS_4 } from "./steps-4";
 import { STEPS_5 } from "./steps-5";
 import { STEPS_6 } from "./steps-6";
 import { STEPS_7 } from "./steps-7";
+import { STEPS_8 } from "./steps-8";
+import { STEPS_9 } from "./steps-9";
+import { STEPS_10 } from "./steps-10";
+import { STEPS_11 } from "./steps-11";
+import { STEPS_12 } from "./steps-12";
+import { STEPS_13 } from "./steps-13";
+import { STEPS_14 } from "./steps-14";
 
-export const DETAILED_STEPS: Record<string, StepT[]> = { ...STEPS_1, ...STEPS_2, ...STEPS_3, ...STEPS_4, ...STEPS_5, ...STEPS_6, ...STEPS_7, };
+export const DETAILED_STEPS: Record<string, StepT[]> = { ...STEPS_1, ...STEPS_2, ...STEPS_3, ...STEPS_4, ...STEPS_5, ...STEPS_6, ...STEPS_7, ...STEPS_8, ...STEPS_9, ...STEPS_10, ...STEPS_11, ...STEPS_12, ...STEPS_13, ...STEPS_14, };
