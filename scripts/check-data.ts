@@ -4,6 +4,7 @@ import { INGREDIENT_MAP, INGREDIENTS } from "../src/data/ingredients";
 import { PRICES } from "../src/data/prices";
 import { lineCost } from "../src/data/cost";
 import { untranslatedCuisine } from "../src/data/cuisine";
+import { DETAILED_STEPS } from "../src/data/steps";
 
 const problems: string[] = [];
 const expect = (ok: boolean, message: string) => { if (!ok) problems.push(message); };
@@ -16,6 +17,7 @@ for (const r of RECIPES) {
     expect(!!r.title[l]?.trim(), `${r.slug}: missing title (${l})`);
     expect(!!r.description[l]?.trim(), `${r.slug}: missing description (${l})`);
   }
+  expect((DETAILED_STEPS[r.slug]?.length ?? 0) >= 6, `${r.slug}: fewer than 6 detailed steps`);
   expect(r.steps.length > 0 && r.ingredients.length > 0, `${r.slug}: no steps or ingredients`);
   expect(r.servings > 0 && r.prepMinutes >= 0 && r.cookMinutes >= 0, `${r.slug}: invalid numbers`);
   r.steps.forEach((s, k) => {
@@ -35,6 +37,8 @@ for (const r of RECIPES) for (const i of r.ingredients)
   if (i.amount?.kind === "exact") expect(lineCost(i.id, i.amount, i.quantity.fr) != null, `${r.slug}: no purchase conversion for ${i.id} (${i.quantity.fr})`);
 
 for (const r of RECIPES) expect(untranslatedCuisine(r.cuisine).length === 0, `${r.slug}: cuisine "${r.cuisine}" has no English label`);
+
+for (const slug of Object.keys(DETAILED_STEPS)) expect(slugs.has(slug), `detailed steps for unknown recipe ${slug}`);
 
 if (problems.length) {
   console.error(problems.join("\n"));
