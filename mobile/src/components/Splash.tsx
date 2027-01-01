@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Animated, Image, StyleSheet, View } from "react-native";
+import { Animated, Image, Platform, StyleSheet, View } from "react-native";
 import { C, F } from "../theme";
 
 /** Brand screen shown at launch, like Instagram/Facebook: leaf + name, then fades into the app. */
@@ -7,10 +7,10 @@ export function Splash({ onDone }: { onDone: () => void }) {
   const fade = useRef(new Animated.Value(1)).current;
   const rise = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    Animated.timing(rise, { toValue: 1, duration: 450, delay: 150, useNativeDriver: true }).start();
+    Animated.timing(rise, { toValue: 1, duration: 450, delay: 150, useNativeDriver: Platform.OS !== "web" }).start();
     const t = setTimeout(() => {
-      Animated.timing(fade, { toValue: 0, duration: 350, useNativeDriver: true }).start(() => onDone());
-    }, 1400);
+      Animated.timing(fade, { toValue: 0, duration: 350, useNativeDriver: Platform.OS !== "web" }).start(() => onDone());
+    }, 900);
     return () => clearTimeout(t);
   }, [fade, rise, onDone]);
   return (

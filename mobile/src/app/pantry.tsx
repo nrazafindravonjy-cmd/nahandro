@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useMemo, useState } from "react";
+import { memo, useCallback, useDeferredValue, useMemo, useState } from "react";
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, RecipeCard, Screen } from "../components/ui";
@@ -11,6 +11,16 @@ import { ingredientEmoji } from "../visuals";
 
 const ING_INDEX = new Map(INGREDIENTS.map((i) => [i.id, indexText(`${i.fr} ${i.en} ${i.mg ?? ""}`)]));
 
+// Memoised: ticking one ingredient re-renders that tile only, not the ~200 others.
+const Tile = memo(function Tile({ id, label, on, w, onToggle }: { id: string; label: string; on: boolean; w: number; onToggle: (id: string) => void }) {
+  return (
+    <Pressable onPress={() => onToggle(id)} style={[st.tile, { width: w, height: Math.round(w / 0.9) }, on && st.tileOn]} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={label}>
+      <Text style={{ fontSize: 24 }}>{ingredientEmoji(id)}</Text>
+      <Text style={[st.tileText, on && { color: C.white }]} numberOfLines={2}>{label}</Text>
+    </Pressable>
+  );
+});
+
 export default function Pantry() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -21,6 +31,9 @@ export default function Pantry() {
   const t = T[lang];
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Category | "all">("all");
+  const dq = useDeferredValue(q);
+  // Ticking an ingredient clears the search so the next one can be typed straight away.
+  const onToggle = useCallback((id: string) => { toggleHave(id); setQ(""); }, [toggleHave]);
   // Clearing the whole pantry is destructive, so it asks first.
   const confirmClear = () =>
     Platform.OS === "web"
@@ -28,10 +41,10 @@ export default function Pantry() {
       : Alert.alert(t.clearTitle, undefined, [{ text: t.cancel, style: "cancel" }, { text: t.clear, style: "destructive", onPress: clearHave }]);
 
   const groups = useMemo(() => (Object.keys(CATEGORY_LABELS) as Category[]).filter((c) => cat === "all" || c === cat).map((c) => ({
-    c, items: q.trim()
-      ? INGREDIENTS.map((i) => ({ i, s: i.category === c ? searchScore(q, ING_INDEX.get(i.id)!) : 0 })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.i)
+    c, items: dq.trim()
+      ? INGREDIENTS.map((i) => ({ i, s: i.category === c ? searchScore(dq, ING_INDEX.get(i.id)!) : 0 })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.i)
       : INGREDIENTS.filter((i) => i.category === c),
-  })).filter((g) => g.items.length), [cat, q]);
+  })).filter((g) => g.items.length), [cat, dq]);
 
   const best = useMemo(() => RECIPES
     .map((r) => ({ r, m: matchRecipe(r, haveSet) }))
@@ -70,13 +83,7 @@ export default function Pantry() {
             <Text style={st.group}>{CATEGORY_LABELS[c][lang]}</Text>
             <View style={st.grid}>
               {items.map((i) => {
-                const on = haveSet.has(i.id);
-                return (
-                  <Pressable key={i.id} onPress={() => { toggleHave(i.id); if (q) setQ(""); }} style={[st.tile, { width: tileW, height: Math.round(tileW / 0.9) }, on && st.tileOn]} accessibilityState={{ selected: on }}>
-                    <Text style={{ fontSize: 24 }}>{ingredientEmoji(i.id)}</Text>
-                    <Text style={[st.tileText, on && { color: C.white }]} numberOfLines={2}>{i[lang]}</Text>
-                  </Pressable>
-                );
+                return <Tile key={i.id} id={i.id} label={i[lang]} on={haveSet.has(i.id)} w={tileW} onToggle={onToggle} />;
               })}
             </View>
           </View>

@@ -1,6 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Lang } from "./i18n";
+import { INGREDIENT_MAP, RECIPE_MAP } from "./data";
 
 interface Store {
   lang: Lang; setLang: (l: Lang) => void;
@@ -27,8 +28,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         // A corrupted save must never crash the app: ignore it and start fresh.
         const s = JSON.parse(raw);
         if (s?.lang === "fr" || s?.lang === "en") setLang(s.lang);
-        if (isStrings(s?.have)) setHave(s.have);
-        if (isStrings(s?.favorites)) setFavorites(s.favorites);
+        // Drop ids that no longer exist (renamed or removed recipes), so badges and counts stay right.
+        if (isStrings(s?.have)) setHave(s.have.filter((id: string) => INGREDIENT_MAP.has(id)));
+        if (isStrings(s?.favorites)) setFavorites(s.favorites.filter((slug: string) => RECIPE_MAP.has(slug)));
       })
       .catch(() => {})
       .finally(() => setLoaded(true));

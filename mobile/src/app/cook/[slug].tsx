@@ -1,7 +1,7 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams, usePreventRemove } from "expo-router";
 import { useKeepAwake } from "expo-keep-awake";
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, Vibration, View, ScrollView, useWindowDimensions } from "react-native";
+import { Alert, Platform, Pressable, StyleSheet, Text, Vibration, View, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { RECIPE_MAP } from "../../data";
 import { T, type Lang } from "../../i18n";
@@ -20,6 +20,15 @@ export default function CookScreen() {
   const [step, setStep] = useState(0);
   const timers = useTimers();
   useKeepAwake();
+  const anyRunning = Object.values(timers.timers).some((x) => x.endAt !== null);
+  // Leaving the screen (close button or Android back) would silently lose a running timer: ask first.
+  const [leaving, setLeaving] = useState(false);
+  usePreventRemove(anyRunning && !leaving && Platform.OS !== "web", ({ repeat }) => {
+    Alert.alert(t.leaveTitle, t.leaveText, [
+      { text: t.stay, style: "cancel" },
+      { text: t.leave, style: "destructive", onPress: () => { setLeaving(true); repeat(); } },
+    ]);
+  });
   if (!recipe) return <NotFound />;
   const current = recipe.steps[step];
   const last = step === recipe.steps.length - 1;

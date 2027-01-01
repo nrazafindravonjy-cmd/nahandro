@@ -1,5 +1,5 @@
 import { Link } from "expo-router";
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, Plate, Screen, useBarHeight } from "../components/ui";
@@ -49,9 +49,10 @@ export default function Budget() {
   const [skipOwned, setSkipOwned] = useState(true);
   const [seed, setSeed] = useState(1);
   const budget = Number(text.replace(/\D/g, "")) || 0;
+  const plannedBudget = useDeferredValue(budget);
 
   const have = useMemo(() => (skipOwned ? (id: string) => hasIng(haveSet, id) : () => false), [skipOwned, haveSet]);
-  const plan = useMemo(() => (budget > 0 ? planBudget(RECIPES, { budget, people, meals, rice, have, seed }) : null), [budget, people, meals, rice, have, seed]);
+  const plan = useMemo(() => (plannedBudget > 0 ? planBudget(RECIPES, { budget: plannedBudget, people, meals, rice, have, seed }) : null), [plannedBudget, people, meals, rice, have, seed]);
   const minimum = useMemo(() => (plan && !plan.fits ? minimumBudget(RECIPES, { people, meals, rice, have }) : 0), [plan, people, meals, rice, have]);
 
   return (
@@ -94,7 +95,7 @@ export default function Budget() {
               <Text style={st.sumLabel}>{plan.fits ? t.totalShopping : t.overBudget}</Text>
               <Text style={st.sumTotal}>{formatAr(plan.total)}</Text>
               <Text style={st.sumSub}>
-                {plan.fits ? `${t.left} ${formatAr(budget - plan.total)} · ${formatAr(plan.total / Math.max(1, people * plan.menu.length))} ${t.perPlate}` : `${t.minBudget} ${formatAr(minimum)}`}
+                {plan.fits ? `${t.left} ${formatAr(plannedBudget - plan.total)} · ${formatAr(plan.total / Math.max(1, people * plan.menu.length))} ${t.perPlate}` : `${t.minBudget} ${formatAr(minimum)}`}
               </Text>
             </View>
 

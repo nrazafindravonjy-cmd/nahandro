@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BottomBar, Chip, FeaturedCard, LangToggle, RecipeCard, Screen } from "../components/ui";
@@ -29,16 +29,18 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [course, setCourse] = useState<Course | "all">("all");
   const featured = useMemo(featuredToday, []);
+  // Typing stays fluid on slow phones: the list is recomputed with the latest text once React is idle.
+  const q = useDeferredValue(query);
 
   const list = useMemo(() => {
-    const searching = query.trim().length > 0;
+    const searching = q.trim().length > 0;
     return RECIPES.filter((r) => course === "all" || r.course === course)
-      .map((r) => ({ r, s: searching ? recipeSearch(r.slug, query) : 0, m: matchRecipe(r, haveSet) }))
+      .map((r) => ({ r, s: searching ? recipeSearch(r.slug, q) : 0, m: matchRecipe(r, haveSet) }))
       // A search looks through every recipe; without one, the basket picks the recipes it can make.
       .filter((x) => (searching ? x.s > 0 : !haveSet.size || x.m.picked > 0))
       .sort((a, b) => (searching ? b.s - a.s : haveSet.size ? a.m.missing - b.m.missing || b.m.picked - a.m.picked : 0))
       .map(({ r, m }) => ({ r, score: m.owned }));
-  }, [query, course, haveSet]);
+  }, [q, course, haveSet]);
   // Fixed card width so an odd last card does not stretch across both columns.
   const cardStyle = useMemo(() => ({ width: (Math.min(width, 700) - 52) / 2 }), [width]);
 
@@ -73,7 +75,7 @@ export default function Home() {
         <Chip label={t.all} active={course === "all"} onPress={() => setCourse("all")} />
         {COURSES.map((c) => <Chip key={c} label={COURSE_LABELS[c][lang]} active={course === c} onPress={() => setCourse(c)} />)}
       </ScrollView>
-      <Text style={st.count}>{list.length} {list.length > 1 ? t.count : t.countOne}</Text>
+      <Text style={st.count}>{list.length} {list.length === 1 || (lang === "fr" && list.length === 0) ? t.countOne : t.count}</Text>
     </View>
   );
 
