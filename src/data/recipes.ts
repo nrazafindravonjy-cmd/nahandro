@@ -1,3 +1,4 @@
+import { DETAILED_STEPS } from "./steps";
 import { parseQuantity } from "./quantity";
 import type { Recipe } from "@/lib/types";
 import { WORLD_RECIPES } from "./recipes-world";
@@ -181,5 +182,6 @@ const ALL: Recipe[] = [...MALAGASY_CLASSICS, ...MG_RECIPES, ...WORLD_RECIPES, ..
 
 export const RECIPES: Recipe[] = ALL.map((r) => ({
   ...r,
+  steps: DETAILED_STEPS[r.slug]?.map(([fr, en, timer]) => ({ fr, en, ...(timer ? { timerMinutes: timer } : {}) })) ?? r.steps,
   ingredients: r.ingredients.map((i) => ({ ...i, amount: parseQuantity(i.quantity.fr) })),
 }));
